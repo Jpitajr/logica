@@ -1,0 +1,747 @@
+{
+  "plan": {
+    "mode": "simple",
+    "question": "Quais são as principais explicações, interpretações filosóficas e soluções lógicas para os paradoxos da implicação material?",
+    "config": {
+      "year_start": 1900,
+      "year_end": 2026,
+      "languages": [
+        "pt",
+        "en"
+      ],
+      "types": [
+        "article",
+        "review"
+      ],
+      "citation_style": "auto",
+      "regional_scope": "Brazil priority, international comparison",
+      "areas": [
+        "Philosophy",
+        "Logic",
+        "Philosophy of Language"
+      ],
+      "study_kinds": [
+        "theoretical",
+        "review"
+      ],
+      "max_per_query": 30,
+      "bdtd_requested": false
+    },
+    "queries": [
+      {
+        "source": "openalex",
+        "query": "\"paradoxos da implicação\" OR \"paradoxo da implicação\" OR \"implicação material\"",
+        "language": "pt"
+      },
+      {
+        "source": "openalex",
+        "query": "\"implicação material\" OR \"paradoxo da implicação\" OR \"ex falso quodlibet\"",
+        "language": "pt",
+        "lens": "br_venue"
+      },
+      {
+        "source": "openalex",
+        "query": "\"paradoxes of material implication\" OR \"paradox of material implication\"",
+        "language": "en"
+      },
+      {
+        "source": "openalex",
+        "query": "\"material implication\" AND (\"relevance logic\" OR \"strict implication\" OR \"ex falso quodlibet\" OR \"indicative conditionals\")",
+        "language": "en"
+      },
+      {
+        "source": "openalex",
+        "query": "\"material implication\" OR \"paradoxes of material implication\"",
+        "language": "en",
+        "lens": "br_affiliation"
+      },
+      {
+        "source": "scielo",
+        "query": "\"implicação material\" OR \"paradoxo da implicação\"",
+        "language": "pt"
+      },
+      {
+        "source": "doaj",
+        "query": "(title:\"material implication\" OR abstract:\"material implication\") OR (title:\"paradoxes of implication\" OR abstract:\"paradoxes of implication\")",
+        "language": "en"
+      },
+      {
+        "source": "doaj",
+        "query": "(title:\"implicação material\" OR abstract:\"implicação material\") OR (title:\"paradoxos da implicação\" OR abstract:\"paradoxos da implicação\")",
+        "language": "pt"
+      },
+      {
+        "source": "crossref",
+        "query": "paradoxes of material implication",
+        "language": "en"
+      },
+      {
+        "source": "crossref",
+        "query": "paradoxos da implicação material",
+        "language": "pt"
+      },
+      {
+        "source": "semantic_scholar",
+        "query": "\"paradoxes of material implication\" | \"paradox of material implication\"",
+        "language": "en"
+      }
+    ]
+  },
+  "started_at": "2026-11-30T16:34:20.968866+00:00",
+  "finished_at": "2026-11-30T16:34:34.265475+00:00",
+  "queries": [
+    {
+      "source": "openalex",
+      "query": "\"paradoxos da implicação\" OR \"paradoxo da implicação\" OR \"implicação material\"",
+      "status": "ok",
+      "reported_total": 6,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/f0effa75cb2ae5cfc503a034296087ed6c35cecd7220dafa015a9a42792b6198.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.099",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:20.970300+00:00",
+      "retrieved_count": 6
+    },
+    {
+      "source": "openalex",
+      "query": "\"implicação material\" OR \"paradoxo da implicação\" OR \"ex falso quodlibet\"",
+      "status": "ok",
+      "reported_total": 3,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/cc8b913a46bed03491a5877b449e29698ed8443a6974b6ad5c16445164f36bdd.bin"
+      ],
+      "options": {
+        "lens": "br_venue",
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.098",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:22.235256+00:00",
+      "retrieved_count": 3
+    },
+    {
+      "source": "openalex",
+      "query": "\"paradoxes of material implication\" OR \"paradox of material implication\"",
+      "status": "ok",
+      "reported_total": 38,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/106c8bd2ff95655841fd2b2da242d5939f561c269f6a1a31c0b5492dede73190.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.097",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:23.432036+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "source": "openalex",
+      "query": "\"material implication\" AND (\"relevance logic\" OR \"strict implication\" OR \"ex falso quodlibet\" OR \"indicative conditionals\")",
+      "status": "ok",
+      "reported_total": 51,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/9d34e925306a976a61cccec04f4b4679f7e0f4a55133d9c50cbbec434943d843.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.096",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:24.774387+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "source": "openalex",
+      "query": "\"material implication\" OR \"paradoxes of material implication\"",
+      "status": "ok",
+      "reported_total": 13,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/6ebdc7e704ae2072d53e5c0affc4cb4f13065972c13b1cfced398bd5b8a54495.bin"
+      ],
+      "options": {
+        "lens": "br_affiliation",
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.095",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:26.164150+00:00",
+      "retrieved_count": 13
+    },
+    {
+      "source": "scielo",
+      "query": "\"implicação material\" OR \"paradoxo da implicação\"",
+      "status": "blocked",
+      "reported_total": null,
+      "truncated": false,
+      "complete": false,
+      "error": "authentication_or_access_denied",
+      "raw_paths": [
+        "raw/64ad6c9f9fc3bdd568119d2bf74924e9dd72300583ef3d86478b0ceda1c9e20b.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:27.265304+00:00",
+      "retrieved_count": 0
+    },
+    {
+      "source": "openalex",
+      "query": "\"implicação material\" OR \"paradoxo da implicação\"",
+      "status": "empty",
+      "reported_total": 0,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/418b70afefcb128d2c50fab382cb70f9290e99ac424d1b21b9188662374e2063.bin"
+      ],
+      "options": {
+        "lens": "scielo_listed",
+        "scope": "title_abstract",
+        "route": "scielo_indirect_via_openalex"
+      },
+      "quota": {
+        "remaining_usd": "0.094",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:27.511475+00:00",
+      "retrieved_count": 0
+    },
+    {
+      "source": "doaj",
+      "query": "(title:\"material implication\" OR abstract:\"material implication\") OR (title:\"paradoxes of implication\" OR abstract:\"paradoxes of implication\")",
+      "status": "ok",
+      "reported_total": 23,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/5474947e28e2abcabd1d16719e77df870b1b15662bdcf2c73ad902ced4c948ac.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:28.290580+00:00",
+      "retrieved_count": 23
+    },
+    {
+      "source": "doaj",
+      "query": "(title:\"implicação material\" OR abstract:\"implicação material\") OR (title:\"paradoxos da implicação\" OR abstract:\"paradoxos da implicação\")",
+      "status": "ok",
+      "reported_total": 3,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/7e8b9b2936049638b4e01cad55bda51b9094b89484cf95fa16a0fb38f776874f.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:28.766622+00:00",
+      "retrieved_count": 3
+    },
+    {
+      "source": "crossref",
+      "query": "paradoxes of material implication",
+      "status": "ok",
+      "reported_total": 694599,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/3d989895836c9689b73ab153b6a43528ad5242c79beaa9a791d934e24ef18a66.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:29.143089+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "source": "crossref",
+      "query": "paradoxos da implicação material",
+      "status": "ok",
+      "reported_total": 2639925,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/328c4daa75e178121d10adfc5ade9ad8538d80997ef91d607b8ad4d45fbaaf27.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:31.057837+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "source": "semantic_scholar",
+      "query": "\"paradoxes of material implication\" | \"paradox of material implication\"",
+      "status": "empty",
+      "reported_total": 0,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/d925ee288331f5f47d5739e777ec742b2296d87982008c1a99eb2f75179713cd.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:33.378067+00:00",
+      "retrieved_count": 0
+    }
+  ],
+  "scielo_route": "indirect_via_openalex",
+  "query_attempts": [
+    {
+      "job_id": "927f2f28b61edfb6fe78",
+      "source": "openalex",
+      "query": "\"paradoxos da implicação\" OR \"paradoxo da implicação\" OR \"implicação material\"",
+      "status": "ok",
+      "reported_total": 6,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/f0effa75cb2ae5cfc503a034296087ed6c35cecd7220dafa015a9a42792b6198.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.099",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:20.970300+00:00",
+      "retrieved_count": 6
+    },
+    {
+      "job_id": "819aaee25256cc0cf320",
+      "source": "openalex",
+      "query": "\"implicação material\" OR \"paradoxo da implicação\" OR \"ex falso quodlibet\"",
+      "status": "ok",
+      "reported_total": 3,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/cc8b913a46bed03491a5877b449e29698ed8443a6974b6ad5c16445164f36bdd.bin"
+      ],
+      "options": {
+        "lens": "br_venue",
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.098",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:22.235256+00:00",
+      "retrieved_count": 3
+    },
+    {
+      "job_id": "7668c869a38e0cc284a5",
+      "source": "openalex",
+      "query": "\"paradoxes of material implication\" OR \"paradox of material implication\"",
+      "status": "ok",
+      "reported_total": 38,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/106c8bd2ff95655841fd2b2da242d5939f561c269f6a1a31c0b5492dede73190.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.097",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:23.432036+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "job_id": "502e7b9c7f9454b34040",
+      "source": "openalex",
+      "query": "\"material implication\" AND (\"relevance logic\" OR \"strict implication\" OR \"ex falso quodlibet\" OR \"indicative conditionals\")",
+      "status": "ok",
+      "reported_total": 51,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/9d34e925306a976a61cccec04f4b4679f7e0f4a55133d9c50cbbec434943d843.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.096",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:24.774387+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "job_id": "6a48c3d7ffead1424af7",
+      "source": "openalex",
+      "query": "\"material implication\" OR \"paradoxes of material implication\"",
+      "status": "ok",
+      "reported_total": 13,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/6ebdc7e704ae2072d53e5c0affc4cb4f13065972c13b1cfced398bd5b8a54495.bin"
+      ],
+      "options": {
+        "lens": "br_affiliation",
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.095",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:26.164150+00:00",
+      "retrieved_count": 13
+    },
+    {
+      "job_id": "ca4461a1242fb20a2e61",
+      "source": "scielo",
+      "query": "\"implicação material\" OR \"paradoxo da implicação\"",
+      "status": "blocked",
+      "reported_total": null,
+      "truncated": false,
+      "complete": false,
+      "error": "authentication_or_access_denied",
+      "raw_paths": [
+        "raw/64ad6c9f9fc3bdd568119d2bf74924e9dd72300583ef3d86478b0ceda1c9e20b.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:27.265304+00:00",
+      "retrieved_count": 0
+    },
+    {
+      "job_id": "e0667f0cbe5868129e97",
+      "source": "openalex",
+      "query": "\"implicação material\" OR \"paradoxo da implicação\"",
+      "status": "empty",
+      "reported_total": 0,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/418b70afefcb128d2c50fab382cb70f9290e99ac424d1b21b9188662374e2063.bin"
+      ],
+      "options": {
+        "lens": "scielo_listed",
+        "scope": "title_abstract",
+        "route": "scielo_indirect_via_openalex"
+      },
+      "quota": {
+        "remaining_usd": "0.094",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:27.511475+00:00",
+      "retrieved_count": 0
+    },
+    {
+      "job_id": "e193c8f9ab921e10fdc6",
+      "source": "doaj",
+      "query": "(title:\"material implication\" OR abstract:\"material implication\") OR (title:\"paradoxes of implication\" OR abstract:\"paradoxes of implication\")",
+      "status": "ok",
+      "reported_total": 23,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/5474947e28e2abcabd1d16719e77df870b1b15662bdcf2c73ad902ced4c948ac.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:28.290580+00:00",
+      "retrieved_count": 23
+    },
+    {
+      "job_id": "df7a8855d8481be30978",
+      "source": "doaj",
+      "query": "(title:\"implicação material\" OR abstract:\"implicação material\") OR (title:\"paradoxos da implicação\" OR abstract:\"paradoxos da implicação\")",
+      "status": "ok",
+      "reported_total": 3,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/7e8b9b2936049638b4e01cad55bda51b9094b89484cf95fa16a0fb38f776874f.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:28.766622+00:00",
+      "retrieved_count": 3
+    },
+    {
+      "job_id": "112ce042a3a9c6208f28",
+      "source": "crossref",
+      "query": "paradoxes of material implication",
+      "status": "ok",
+      "reported_total": 694599,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/3d989895836c9689b73ab153b6a43528ad5242c79beaa9a791d934e24ef18a66.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:29.143089+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "job_id": "8b9cd5e20fe8fde33a45",
+      "source": "crossref",
+      "query": "paradoxos da implicação material",
+      "status": "ok",
+      "reported_total": 2639925,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/328c4daa75e178121d10adfc5ade9ad8538d80997ef91d607b8ad4d45fbaaf27.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:31.057837+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "job_id": "d6ba7e75ced3cdd7407a",
+      "source": "semantic_scholar",
+      "query": "\"paradoxes of material implication\" | \"paradox of material implication\"",
+      "status": "empty",
+      "reported_total": 0,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/d925ee288331f5f47d5739e777ec742b2296d87982008c1a99eb2f75179713cd.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:33.378067+00:00",
+      "retrieved_count": 0
+    }
+  ],
+  "http_events": [
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22paradoxos+da+implica%C3%A7%C3%A3o%22+OR+%22paradoxo+da+implica%C3%A7%C3%A3o%22+OR+%22implica%C3%A7%C3%A3o+material%22&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Aarticle%7Creview",
+      "at": "2026-11-30T16:34:22.218516+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22implica%C3%A7%C3%A3o+material%22+OR+%22paradoxo+da+implica%C3%A7%C3%A3o%22+OR+%22ex+falso+quodlibet%22&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Aarticle%7Creview%2Cprimary_location.source.country_code%3ABR",
+      "at": "2026-11-30T16:34:23.418926+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22paradoxes+of+material+implication%22+OR+%22paradox+of+material+implication%22&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Aarticle%7Creview",
+      "at": "2026-11-30T16:34:24.722079+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22material+implication%22+AND+%28%22relevance+logic%22+OR+%22strict+implication%22+OR+%22ex+falso+quodlibet%22+OR+%22indicative+conditionals%22%29&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Aarticle%7Creview",
+      "at": "2026-11-30T16:34:26.099992+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22material+implication%22+OR+%22paradoxes+of+material+implication%22&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Aarticle%7Creview%2Cauthorships.institutions.country_code%3ABR",
+      "at": "2026-11-30T16:34:27.198546+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://search.scielo.org/?q=%22implica%C3%A7%C3%A3o+material%22+OR+%22paradoxo+da+implica%C3%A7%C3%A3o%22&lang=pt&count=30&from=1&output=site&format=summary",
+      "at": "2026-11-30T16:34:27.473226+00:00",
+      "status": 403,
+      "attempt": 1,
+      "error": "http_error"
+    },
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22implica%C3%A7%C3%A3o+material%22+OR+%22paradoxo+da+implica%C3%A7%C3%A3o%22&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Aarticle%7Creview%2Cprimary_location.source.listed_in%3Ascielo",
+      "at": "2026-11-30T16:34:28.243976+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://doaj.org/api/search/articles/%28title%3A%22material%20implication%22%20OR%20abstract%3A%22material%20implication%22%29%20OR%20%28title%3A%22paradoxes%20of%20implication%22%20OR%20abstract%3A%22paradoxes%20of%20implication%22%29?page=1&pageSize=30",
+      "at": "2026-11-30T16:34:28.712862+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://doaj.org/api/search/articles/%28title%3A%22implica%C3%A7%C3%A3o%20material%22%20OR%20abstract%3A%22implica%C3%A7%C3%A3o%20material%22%29%20OR%20%28title%3A%22paradoxos%20da%20implica%C3%A7%C3%A3o%22%20OR%20abstract%3A%22paradoxos%20da%20implica%C3%A7%C3%A3o%22%29?page=1&pageSize=30",
+      "at": "2026-11-30T16:34:29.096587+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.crossref.org/works?query=paradoxes+of+material+implication&rows=30&cursor=%2A&filter=from-pub-date%3A1900-01-01%2Cuntil-pub-date%3A2026-12-31",
+      "at": "2026-11-30T16:34:30.991313+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.crossref.org/works?query=paradoxos+da+implica%C3%A7%C3%A3o+material&rows=30&cursor=%2A&filter=from-pub-date%3A1900-01-01%2Cuntil-pub-date%3A2026-12-31",
+      "at": "2026-11-30T16:34:33.306810+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%22paradoxes+of+material+implication%22+%7C+%22paradox+of+material+implication%22&fields=paperId%2Ctitle%2Cyear%2Cauthors%2Cvenue%2Cabstract%2CexternalIds%2CpublicationTypes%2Cjournal%2Curl%2CopenAccessPdf%2CcitationCount&year=1900%3A2026",
+      "at": "2026-11-30T16:34:34.209509+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    }
+  ],
+  "coverage_complete": false,
+  "limitations": [
+    {
+      "source": "openalex",
+      "query": "\"paradoxes of material implication\" OR \"paradox of material implication\"",
+      "status": "ok",
+      "reported_total": 38,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/106c8bd2ff95655841fd2b2da242d5939f561c269f6a1a31c0b5492dede73190.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.097",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:23.432036+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "source": "openalex",
+      "query": "\"material implication\" AND (\"relevance logic\" OR \"strict implication\" OR \"ex falso quodlibet\" OR \"indicative conditionals\")",
+      "status": "ok",
+      "reported_total": 51,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/9d34e925306a976a61cccec04f4b4679f7e0f4a55133d9c50cbbec434943d843.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.096",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:34:24.774387+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "source": "scielo",
+      "query": "\"implicação material\" OR \"paradoxo da implicação\"",
+      "status": "blocked",
+      "reported_total": null,
+      "truncated": false,
+      "complete": false,
+      "error": "authentication_or_access_denied",
+      "raw_paths": [
+        "raw/64ad6c9f9fc3bdd568119d2bf74924e9dd72300583ef3d86478b0ceda1c9e20b.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:27.265304+00:00",
+      "retrieved_count": 0
+    },
+    {
+      "source": "crossref",
+      "query": "paradoxes of material implication",
+      "status": "ok",
+      "reported_total": 694599,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/3d989895836c9689b73ab153b6a43528ad5242c79beaa9a791d934e24ef18a66.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:29.143089+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "source": "crossref",
+      "query": "paradoxos da implicação material",
+      "status": "ok",
+      "reported_total": 2639925,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/328c4daa75e178121d10adfc5ade9ad8538d80997ef91d607b8ad4d45fbaaf27.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:34:31.057837+00:00",
+      "retrieved_count": 30
+    }
+  ],
+  "unique_records": 136,
+  "input_records": 168,
+  "probable_duplicates": 4,
+  "candidates": 104,
+  "outside_scope": 16,
+  "software_version": "1.1.0",
+  "exported_at": "2026-11-30T16:34:35.630432+00:00"
+}
