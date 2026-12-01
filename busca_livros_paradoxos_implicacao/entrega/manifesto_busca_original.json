@@ -1,0 +1,398 @@
+{
+  "plan": {
+    "mode": "simple",
+    "question": "Quais são os principais livros e capítulos de livros de referência sobre os paradoxos da implicação material e teorias filosóficas dos condicionais?",
+    "config": {
+      "year_start": 1900,
+      "year_end": 2026,
+      "languages": [
+        "pt",
+        "en"
+      ],
+      "types": [
+        "book",
+        "book-chapter"
+      ],
+      "citation_style": "auto",
+      "regional_scope": "Brazil priority, international comparison",
+      "areas": [
+        "Philosophy",
+        "Logic",
+        "Philosophy of Language"
+      ],
+      "study_kinds": [
+        "theoretical",
+        "review"
+      ],
+      "max_per_query": 30,
+      "bdtd_requested": false,
+      "scielo_fallback": false
+    },
+    "queries": [
+      {
+        "source": "openalex",
+        "query": "\"paradoxos da implicação\" OR \"paradoxo da implicação\" OR \"implicação material\"",
+        "language": "pt"
+      },
+      {
+        "source": "openalex",
+        "query": "\"paradoxes of material implication\" OR \"paradox of material implication\"",
+        "language": "en"
+      },
+      {
+        "source": "openalex",
+        "query": "\"material implication\" AND (\"strict implication\" OR \"relevance logic\" OR \"indicative conditionals\" OR \"paraconsistent\")",
+        "language": "en"
+      },
+      {
+        "source": "openalex",
+        "query": "\"material implication\" OR \"implicação material\"",
+        "language": "en",
+        "lens": "br_affiliation"
+      },
+      {
+        "source": "crossref",
+        "query": "paradoxes of material implication logic conditionals",
+        "language": "en"
+      },
+      {
+        "source": "crossref",
+        "query": "implicação material paradoxo lógica",
+        "language": "pt"
+      }
+    ]
+  },
+  "started_at": "2026-11-30T16:52:05.589588+00:00",
+  "finished_at": "2026-11-30T16:52:14.106805+00:00",
+  "queries": [
+    {
+      "source": "openalex",
+      "query": "\"paradoxos da implicação\" OR \"paradoxo da implicação\" OR \"implicação material\"",
+      "status": "empty",
+      "reported_total": 0,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/3b61b709bfbf082eb215e337defc48fe7b7f6eba1b48aaef4fae62f81257633c.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.093",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:52:05.591042+00:00",
+      "retrieved_count": 0
+    },
+    {
+      "source": "openalex",
+      "query": "\"paradoxes of material implication\" OR \"paradox of material implication\"",
+      "status": "ok",
+      "reported_total": 9,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/29a624fcea549888c3305a20001d500e0aef8528b901ed126db7233efc159563.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.092",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:52:06.750242+00:00",
+      "retrieved_count": 9
+    },
+    {
+      "source": "openalex",
+      "query": "\"material implication\" AND (\"strict implication\" OR \"relevance logic\" OR \"indicative conditionals\" OR \"paraconsistent\")",
+      "status": "ok",
+      "reported_total": 19,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/322be3cc45fa11dbf7630360930477f72ebb83adc5bbc2891d8d81e57e1cc570.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.091",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:52:08.074973+00:00",
+      "retrieved_count": 19
+    },
+    {
+      "source": "openalex",
+      "query": "\"material implication\" OR \"implicação material\"",
+      "status": "ok",
+      "reported_total": 3,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/9670fde7498361690175cc0b33a2417eae401691d6acaee3728c0c75a100aa2e.bin"
+      ],
+      "options": {
+        "lens": "br_affiliation",
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.09",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:52:09.336712+00:00",
+      "retrieved_count": 3
+    },
+    {
+      "source": "crossref",
+      "query": "paradoxes of material implication logic conditionals",
+      "status": "ok",
+      "reported_total": 939957,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/e9514305dccfca735e827fbcef247df8033d0235f664f671a6961bfe273b7a49.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:52:10.211568+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "source": "crossref",
+      "query": "implicação material paradoxo lógica",
+      "status": "ok",
+      "reported_total": 633088,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/ae6bf0ce632cc9d6246862a969d78593c910ef9f6c9e8c39cc6ef4ab40a2451f.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:52:11.518834+00:00",
+      "retrieved_count": 30
+    }
+  ],
+  "scielo_route": "not_requested",
+  "query_attempts": [
+    {
+      "job_id": "927f2f28b61edfb6fe78",
+      "source": "openalex",
+      "query": "\"paradoxos da implicação\" OR \"paradoxo da implicação\" OR \"implicação material\"",
+      "status": "empty",
+      "reported_total": 0,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/3b61b709bfbf082eb215e337defc48fe7b7f6eba1b48aaef4fae62f81257633c.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.093",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:52:05.591042+00:00",
+      "retrieved_count": 0
+    },
+    {
+      "job_id": "7668c869a38e0cc284a5",
+      "source": "openalex",
+      "query": "\"paradoxes of material implication\" OR \"paradox of material implication\"",
+      "status": "ok",
+      "reported_total": 9,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/29a624fcea549888c3305a20001d500e0aef8528b901ed126db7233efc159563.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.092",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:52:06.750242+00:00",
+      "retrieved_count": 9
+    },
+    {
+      "job_id": "0a6f9a93b5a6270fe7b2",
+      "source": "openalex",
+      "query": "\"material implication\" AND (\"strict implication\" OR \"relevance logic\" OR \"indicative conditionals\" OR \"paraconsistent\")",
+      "status": "ok",
+      "reported_total": 19,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/322be3cc45fa11dbf7630360930477f72ebb83adc5bbc2891d8d81e57e1cc570.bin"
+      ],
+      "options": {
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.091",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:52:08.074973+00:00",
+      "retrieved_count": 19
+    },
+    {
+      "job_id": "13ca36137b6e9ce9b106",
+      "source": "openalex",
+      "query": "\"material implication\" OR \"implicação material\"",
+      "status": "ok",
+      "reported_total": 3,
+      "truncated": false,
+      "complete": true,
+      "error": "",
+      "raw_paths": [
+        "raw/9670fde7498361690175cc0b33a2417eae401691d6acaee3728c0c75a100aa2e.bin"
+      ],
+      "options": {
+        "lens": "br_affiliation",
+        "scope": "title_abstract"
+      },
+      "quota": {
+        "remaining_usd": "0.09",
+        "limit_usd": "0.1"
+      },
+      "retrieved_at": "2026-11-30T16:52:09.336712+00:00",
+      "retrieved_count": 3
+    },
+    {
+      "job_id": "2960b07f03a38f94e865",
+      "source": "crossref",
+      "query": "paradoxes of material implication logic conditionals",
+      "status": "ok",
+      "reported_total": 939957,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/e9514305dccfca735e827fbcef247df8033d0235f664f671a6961bfe273b7a49.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:52:10.211568+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "job_id": "64fb5a831f65b629c902",
+      "source": "crossref",
+      "query": "implicação material paradoxo lógica",
+      "status": "ok",
+      "reported_total": 633088,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/ae6bf0ce632cc9d6246862a969d78593c910ef9f6c9e8c39cc6ef4ab40a2451f.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:52:11.518834+00:00",
+      "retrieved_count": 30
+    }
+  ],
+  "http_events": [
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22paradoxos+da+implica%C3%A7%C3%A3o%22+OR+%22paradoxo+da+implica%C3%A7%C3%A3o%22+OR+%22implica%C3%A7%C3%A3o+material%22&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Abook%7Cbook-chapter",
+      "at": "2026-11-30T16:52:06.744383+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22paradoxes+of+material+implication%22+OR+%22paradox+of+material+implication%22&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Abook%7Cbook-chapter",
+      "at": "2026-11-30T16:52:08.056412+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22material+implication%22+AND+%28%22strict+implication%22+OR+%22relevance+logic%22+OR+%22indicative+conditionals%22+OR+%22paraconsistent%22%29&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Abook%7Cbook-chapter",
+      "at": "2026-11-30T16:52:09.304732+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.openalex.org/works?per_page=30&cursor=%2A&search.title_and_abstract=%22material+implication%22+OR+%22implica%C3%A7%C3%A3o+material%22&filter=from_publication_date%3A1900-01-01%2Cto_publication_date%3A2026-12-31%2Ctype%3Abook%7Cbook-chapter%2Cauthorships.institutions.country_code%3ABR",
+      "at": "2026-11-30T16:52:10.191761+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.crossref.org/works?query=paradoxes+of+material+implication+logic+conditionals&rows=30&cursor=%2A&filter=from-pub-date%3A1900-01-01%2Cuntil-pub-date%3A2026-12-31",
+      "at": "2026-11-30T16:52:11.480428+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    },
+    {
+      "url": "https://api.crossref.org/works?query=implica%C3%A7%C3%A3o+material+paradoxo+l%C3%B3gica&rows=30&cursor=%2A&filter=from-pub-date%3A1900-01-01%2Cuntil-pub-date%3A2026-12-31",
+      "at": "2026-11-30T16:52:14.063035+00:00",
+      "status": 200,
+      "attempt": 1,
+      "error": ""
+    }
+  ],
+  "coverage_complete": false,
+  "limitations": [
+    {
+      "source": "crossref",
+      "query": "paradoxes of material implication logic conditionals",
+      "status": "ok",
+      "reported_total": 939957,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/e9514305dccfca735e827fbcef247df8033d0235f664f671a6961bfe273b7a49.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:52:10.211568+00:00",
+      "retrieved_count": 30
+    },
+    {
+      "source": "crossref",
+      "query": "implicação material paradoxo lógica",
+      "status": "ok",
+      "reported_total": 633088,
+      "truncated": true,
+      "complete": false,
+      "error": "",
+      "raw_paths": [
+        "raw/ae6bf0ce632cc9d6246862a969d78593c910ef9f6c9e8c39cc6ef4ab40a2451f.bin"
+      ],
+      "options": {},
+      "quota": {},
+      "retrieved_at": "2026-11-30T16:52:11.518834+00:00",
+      "retrieved_count": 30
+    }
+  ],
+  "unique_records": 62,
+  "input_records": 91,
+  "probable_duplicates": 0,
+  "candidates": 27,
+  "outside_scope": 33,
+  "software_version": "1.1.0",
+  "exported_at": "2026-11-30T16:52:14.276291+00:00"
+}
