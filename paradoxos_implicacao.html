@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Paradoxos da Implicação Material — Busca Acadêmica | Lógica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #141413;
+      --bg-subtle: #1a1918;
+      --bg-card: #1f1e1c;
+      --bg-code: #1d1c1a;
+      --border: #2a2926;
+      --border-soft: #22211f;
+      --border-hover: #44423d;
+
+      --text-title: #e6e2da;
+      --text-body: #c7c4bc;
+      --text-strong: #ece8e0;
+      --text-muted: #8e8b84;
+      --text-dim: #66635d;
+
+      --accent: #e0522b;
+      --accent-soft: rgba(224, 82, 43, 0.12);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      padding: 4.5rem 3cm 7rem;
+      min-height: 100vh;
+    }
+
+    .sheet {
+      width: calc(100% - 6cm);
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 1600px) {
+      .sheet { max-width: 1180px; }
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 3rem 1.25rem 5rem; }
+      .sheet { width: 100%; max-width: 100%; }
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+      color: var(--text-title);
+      margin-bottom: 1.4rem;
+    }
+
+    h1 .ext {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .lead-quote {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: var(--text-muted);
+      border-left: 2px solid var(--accent);
+      padding: 0.25rem 0 0.25rem 1.15rem;
+      margin: 0 0 2rem;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .lead-quote::before {
+      content: "> ";
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .meta-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .meta-pill strong {
+      color: var(--text-strong);
+      font-weight: 500;
+    }
+
+    .md-hr {
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      margin: 2.8rem 0 1.8rem;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-title);
+      margin: 0 0 1.25rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-title);
+      margin: 2rem 0 0.8rem;
+      line-height: 1.35;
+    }
+
+    .md-hash {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 500;
+      margin-right: 0.35rem;
+    }
+
+    p {
+      margin-bottom: 1.1rem;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    strong { color: var(--text-strong); font-weight: 600; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-code);
+      border: 1px solid var(--border-soft);
+      color: var(--text-strong);
+      padding: 0.1rem 0.38rem;
+      border-radius: 3px;
+    }
+
+    code.math {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(224, 82, 43, 0.28);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(224, 82, 43, 0.35);
+      transition: border-color 0.15s ease, color 0.15s ease;
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: var(--text-strong);
+      border-bottom-color: var(--accent);
+    }
+
+    .md-list, .md-olist {
+      list-style: none;
+      margin: 0.75rem 0 1.4rem;
+      padding-left: 0;
+    }
+
+    .md-list li, .md-olist li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .md-list li::before {
+      content: "*";
+      position: absolute;
+      left: 0.15rem;
+      top: 0;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .md-olist { counter-reset: md-item; }
+    .md-olist li { counter-increment: md-item; padding-left: 2rem; }
+    .md-olist li::before {
+      content: counter(md-item) ".";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.9em;
+    }
+
+    .md-toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .md-toc-grid { grid-template-columns: 1fr; }
+    }
+
+    .toc-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      border-radius: 5px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .toc-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card);
+    }
+
+    .toc-idx {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .toc-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-title);
+    }
+
+    .exports-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.25rem 0 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.48rem 0.9rem;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-title);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card);
+      color: var(--text-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #c94622;
+      border-color: #c94622;
+      color: #ffffff;
+    }
+
+    .btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Bibliography filter controls */
+    .bib-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin: 1.2rem 0 1.4rem;
+    }
+
+    .bib-search {
+      flex: 1 1 240px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      background: var(--bg-subtle);
+      color: var(--text-strong);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.5rem 0.8rem;
+      outline: none;
+    }
+
+    .bib-search:focus {
+      border-color: var(--accent);
+    }
+
+    .bib-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .bib-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .bib-item {
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .bib-num {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.8rem;
+      margin-right: 0.35rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.08rem 0.45rem;
+      border-radius: 3px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .tag-inc {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(224, 82, 43, 0.35);
+    }
+
+    .tag-exc {
+      background: var(--bg-code);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="portal-nav-bar" style="margin-bottom: 2rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.85rem;">
+      <a href="index.html" style="color: #e0522b; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; border-bottom: none;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Voltar para o Portal Home
+      </a>
+    </div>
+
+    <header>
+      <div class="kicker">PROJETO LÓGICA // BUSCA ACADÊMICA · OPENALEX · DOAJ · CROSSREF · 30/11/2026</div>
+      <h1>Paradoxos da Implicação Material<span class="ext">.md</span></h1>
+      <blockquote class="lead-quote">
+        Explicações, interpretações filosóficas e soluções lógicas para os paradoxos da implicação material — levantamento bibliográfico multilíngue (PT/EN) com 136 registros únicos recuperados, 27 artigos sintetizados em 7 grandes famílias teóricas e exportações auditadas.
+      </blockquote>
+
+      <div class="meta-strip">
+        <span class="meta-pill"><strong>136</strong> registros únicos</span>
+        <span class="meta-pill"><strong>27</strong> incluídos na síntese</span>
+        <span class="meta-pill"><strong>7</strong> famílias de explicação</span>
+        <span class="meta-pill">leitura: <strong>abstract</strong></span>
+        <span class="meta-pill">estilo: <strong>APA</strong></span>
+      </div>
+
+      <div class="exports-bar">
+        <a class="btn btn-primary" href="#bibliografia">Ir para Bibliografia (136) ↓</a>
+        <a class="btn" href="busca_paradoxos_implicacao/entrega/relatorio.md">Ver .MD Original</a>
+        <a class="btn" href="busca_paradoxos_implicacao/entrega/referencias.csv">Baixar CSV (136)</a>
+        <a class="btn" href="busca_paradoxos_implicacao/entrega/referencias.bib">Baixar BibTeX (136)</a>
+        <a class="btn" href="busca_paradoxos_implicacao/entrega/matriz_evidencias.csv">Matriz de Evidências</a>
+      </div>
+
+      <nav class="md-toc-grid" aria-label="Sumário do relatório">
+        <a class="toc-card" href="#escopo">
+          <span class="toc-idx">// 01</span>
+          <span class="toc-label">Escopo e busca realizada</span>
+        </a>
+        <a class="toc-card" href="#revisao">
+          <span class="toc-idx">// 02</span>
+          <span class="toc-label">Revisão breve (7 famílias teóricas)</span>
+        </a>
+        <a class="toc-card" href="#destaques">
+          <span class="toc-idx">// 03</span>
+          <span class="toc-label">Referências comentadas (destaques)</span>
+        </a>
+        <a class="toc-card" href="#bibliografia">
+          <span class="toc-idx">// 04</span>
+          <span class="toc-label">Bibliografia completa pesquisável (136)</span>
+        </a>
+      </nav>
+    </header>
+
+    <article>
+      <div class="md-hr" aria-hidden="true">---</div>
+      <h2 id="escopo"><span class="md-hash">##</span> Escopo e busca realizada</h2>
+      <ul class="md-list">
+      <li><strong>Pergunta de pesquisa:</strong> Quais são as principais explicações, interpretações filosóficas e soluções lógicas para os paradoxos da implicação material?</li>
+      <li><strong>Recorte temporal e documental:</strong> 1900–2026; prioridade a artigos de periódicos e revisões (<code>article</code>, <code>review</code>), sem restrição automática por idioma ou país, com prioridade à produção brasileira por meio de consultas específicas com lentes <code>br_venue</code> e <code>br_affiliation</code> no OpenAlex.</li>
+      <li><strong>Idiomas das consultas:</strong> Português e inglês (estilo de citação APA conforme regra multilíngue).</li>
+      <li><strong>Fontes pesquisadas e rotas utilizadas (30/11/2026):</strong></li>
+      <li><strong>OpenAlex (prioritária, sem <code>OPENALEX_API_KEY</code> — cota gratuita compartilhada):</strong> 5 consultas (PT geral, PT <code>br_venue</code>, EN paradoxos, EN implicação material + lógicas alternativas, EN <code>br_affiliation</code>), retornando 6, 3, 30 (truncado pelo teto), 30 (truncado pelo teto) e 13 registros.</li>
+      <li><strong>SciELO (prioritária):</strong> o portal direto (<code>search.scielo.org</code>) retornou bloqueio (<code>blocked</code>, 0 registros). O mecanismo acionou automaticamente a <strong>rota indireta via OpenAlex</strong> (<code>scielo_indirect_via_openalex</code>), que retornou 0 registros para a string exata em português — portanto, <strong>não houve busca direta bem-sucedida na SciELO</strong>.</li>
+      <li><strong>DOAJ (prioritária):</strong> 2 consultas (EN e PT), retornando 23 e 3 registros.</li>
+      <li><strong>Crossref (complementar):</strong> 2 consultas textuais (EN e PT), retornando 30 e 30 registros (alto ruído lexical pela palavra isolada <em>material</em>, triado na seleção).</li>
+      <li><strong>Semantic Scholar (complementar):</strong> 1 consulta em lote, retornando 0 registros (<code>empty</code>).</li>
+      <li><strong>Resultado da triagem:</strong> <strong>136 registros únicos</strong> recuperados e preservados integralmente em <code>referencias.csv</code> e <code>referencias.bib</code>; <strong>27 incluídos</strong> na síntese analítica (todos examinados em nível de resumo, <code>reading_level = abstract</code>) e <strong>109 excluídos</strong> (1 duplicata bilíngue de Rocha, 2013; demais fora de escopo — engenharia/memristores, ciências naturais/medicina ou registros sem resumo verificável).</li>
+      </ul>
+      <div class="md-hr" aria-hidden="true">---</div>
+      <h2 id="revisao"><span class="md-hash">##</span> Revisão breve</h2>
+      <p>Os chamados <strong>paradoxos da implicação material</strong> emergem da definição vero-funcional do condicional clássico ($p 	o q$, falso apenas quando <code class="math">p</code> é verdadeiro e <code class="math">q</code> é falso), que valida fórmulas como $p 	o (q 	o p)$ (&quot;uma proposição verdadeira é implicada por qualquer proposição&quot;) e $</p>
+      <p>eg p 	o (p 	o q)$ (&quot;uma proposição falsa — e, por extensão, uma contradição — implica qualquer proposição&quot;, <em>ex falso quodlibet</em>). Como mostram os resumos analisados no corpus (nível de leitura: <code>abstract</code>), a literatura filosófica e lógica organiza-se em <strong>sete grandes famílias de explicação e resposta</strong> a esses paradoxos:</p>
+      <h3 id="fam-1"><span class="md-hash">###</span> 1. Desambiguação clássica e composicionalismo (defesa da implicação material)</h3>
+      <p>Parte relevante da literatura sustenta que os paradoxos são <strong>aparentes</strong> e resultam de confundir o conectivo vero-funcional com outros sentidos de &quot;implicar&quot; (como causalidade ou consequência lógica). Na produção brasileira, <strong>Rocha (2013)</strong> argumenta que o composicionalismo proposicional e a distinção dos doze sentidos do termo &quot;implicação&quot; em Corcoran (1993) bastam para dissolver os paradoxos formulados por C. I. Lewis (1918), mantendo a vero-funcionalidade como melhor explicação frente a alternativas como Stalnaker (1968). Na mesma direção histórica, <strong>Oller (2018)</strong> analisa a crítica de Quine a Russell e Lewis (confusão entre uso e menção e entre implicação material e implicação lógica), explicando-a pela doutrina do &quot;duplo uso&quot; dos princípios lógicos (como premissas e como regras de inferência). Ainda no Brasil, <strong>Silva (2016)</strong> defende a hipótese vero-funcional dos condicionais indicativos contra a objeção de Haze (2011) de que ela geraria o paradoxo do mentiroso. Já <strong>Ceniza (1988)</strong> propõe que, ao explicitar os casos que tornam $p 	o q$ verdadeira na tabela de verdade, emerge alguma forma de relevância estrutural entre antecedente e consequente.</p>
+      <h3 id="fam-2"><span class="md-hash">###</span> 2. Explicação pragmática griceana (semântica material + assertabilidade)</h3>
+      <p>Uma das respostas mais influentes preserva a tabela de verdade clássica para o conteúdo semântico de &quot;se <code class="math">p</code>, então <code class="math">q</code>&quot;, transferindo o estranhamento dos paradoxos para a <strong>pragmática</strong>. <strong>Barker (1997)</strong> sustenta que condicionais indicativos gerais corroboram a análise puramente material (<code class="math">p ⊃ q</code>), enquanto implicaturas conversacionais griceanas explicam por que não é assertável afirmar &quot;se <code class="math">p</code>, então <code class="math">q</code>&quot; apenas por saber que $</p>
+      <p>eg p$ ou <code class="math">q</code> (respondendo também a objeções de Edgington sobre condições de crença). <strong>Rieger (2015)</strong> estende essa &quot;teoria simples&quot; (condições de verdade materiais + condições de assertabilidade griceanas) para enfrentar contraexemplos em que o condicional não é diretamente assertado.</p>
+      <h3 id="fam-3"><span class="md-hash">###</span> 3. Críticas semânticas diretas à análise vero-funcional (&quot;ferradura&quot;)</h3>
+      <p>Outros autores rejeitam que o problema seja meramente pragmático ou restrito a fórmulas aninhadas. <strong>Brandom (1981)</strong> demonstra que os traços problemáticos da implicação material já aparecem como paradoxo semântico no conjunto de condicionais puros de primeira ordem ($p 	o q$ para <code class="math">p, q</code> primitivos), sem necessidade de aninhamento nem de outros conectivos. <strong>Prelević (2012)</strong> examina contraexemplos à análise da ferradura (versão aprimorada dos <em>playground conditionals</em> de Decker) em favor da semântica bidimensional epistêmica (E2-D). Na produção brasileira recente, <strong>Gomes (2026)</strong> defende que condicionais tratam fundamentalmente de <strong>possibilidades</strong>, e não de meros valores de verdade, propondo uma definição modal do condicional implicativo com pressuposição de contingência (e distinguindo-o do condicional concessivo).</p>
+      <h3 id="fam-4"><span class="md-hash">###</span> 4. Implicação estrita (lógica modal de Lewis) e implicações super-estritas (lógica conexiva)</h3>
+      <p>Historicamente, como reconstroem <strong>Curley (1975)</strong> e <strong>Çetres (2016)</strong>, C. I. Lewis criou os sistemas de <strong>implicação estrita</strong> (S1–S5) e a lógica modal moderna em reação direta aos paradoxos de <em>Principia Mathematica</em>, exigindo uma conexão necessária ($</p>
+      <p>eg\Diamond(p \land</p>
+      <p>eg q)$). <strong>Lenzen (2025)</strong> mostra que essa distinção entre implicação estrita e material já tinha antecedentes medievais sofisticados nas teses da disjunção de Paulo de Veneza. Contudo, como analisam <strong>Wiredu (1973)</strong> e <strong>Emch (1936)</strong>, a própria implicação estrita produz paradoxos análogos (uma proposição impossível implica estritamente qualquer outra; uma necessária é estritamente implicada por qualquer outra). Para superar ambos os conjuntos de paradoxos, <strong>Gherardi e Orlandelli (2021)</strong> introduzem as <strong>implicações super-estritas</strong> — sistemas de lógica conexiva que validam as teses de Aristóteles e Boécio e bloqueiam tanto os paradoxos materiais quanto os estritos.</p>
+      <h3 id="fam-5"><span class="md-hash">###</span> 5. Lógicas relevantes (*Relevance Logics*)</h3>
+      <p>Para responder simultaneamente aos paradoxos da implicação material e estrita, a tradição das lógicas relevantes exige conexão de conteúdo/relevância entre antecedente e consequente. <strong>Urquhart (1972)</strong> apresenta uma semântica unificada baseada em semirreticulados de &quot;pedaços de informação&quot; para sistemas livres de paradoxos (como a teoria fraca de Church e os sistemas <code class="math">E</code> e <code class="math">R</code> de Anderson e Belnap), iluminando os pressupostos formais que sustentam a rejeição dos paradoxos. <strong>de Swart e Nederpelt (1991)</strong> oferecem um panorama comparativo clássico entre implicação material, estrita (necessidade), relevante (relevância), contrafactuais e intuicionista.</p>
+      <h3 id="fam-6"><span class="md-hash">###</span> 6. Lógicas paraconsistentes, multivaloradas e semânticas parciais</h3>
+      <p>Outra família de soluções ataca o princípio de explosão (<em>ex falso quodlibet</em>) ou a bivalência clássica:</p>
+      <ul class="md-list">
+      <li><strong>Paraconsistência:</strong> <strong>Jacquette (1998)</strong> mostra que as lógicas paraconsistentes surgem precisamente para impedir a trivialização dedutiva causada pelos paradoxos da implicação material diante de contradições. No Brasil, <strong>Salatiel (2025)</strong> reconstrói um fragmento não-explosivo da lógica triádica (trivalorada) de Peirce com a implicação material de Sobociński, obtendo um sistema paraconsistente, relevante e subestrutural.</li>
+      <li><strong>Multivaloradas e atos de fala:</strong> <strong>Wilcox (1970)</strong> liga a motivação de Łukasiewicz para lógicas multivaloradas/infinitamente valoradas ao desconforto de &quot;espremer&quot; proposições distintas na lógica bivalente; <strong>Schang (2018)</strong> propõe uma lógica tetravalorada do condicional forte baseada em afirmação e rejeição.</li>
+      <li><strong>Semântica parcial:</strong> <strong>Huitink (2019)</strong> defende, na linha de Belnap, que um condicional só possui valor de verdade quando o antecedente é verdadeiro (ficando sem valor quando falso), contornando o impasse da prova de trivialidade de Gibbard (1981).</li>
+      </ul>
+      <h3 id="fam-7"><span class="md-hash">###</span> 7. Teorias probabilísticas/suposicionais e ciência cognitiva</h3>
+      <p>Na interface entre filosofia da linguagem e psicologia do raciocínio, <strong>Oaksford e Chater (2003)</strong> mostram que o raciocínio condicional humano cotidiano diverge da implicação material e é mais bem modelado pela probabilidade condicional subjetiva <code class="math">P(q | p)</code>. <strong>Milne (2012)</strong> examina evidências experimentais tanto da probabilidade condicional quanto da &quot;tabela de verdade defeituosa&quot; (antecedente falso = irrelevante/sem valor), mas alerta que certos padrões multi-premissas combinados à abordagem probabilística podem ainda reintroduzir os paradoxos. Por fim, <strong>Bielik (2024)</strong> oferece uma síntese metodológica comparando os critérios de teste das três grandes teorias contemporâneas: Teoria da Implicação Material, Teoria de Stalnaker e Teoria Suposicional de Adams-Edgington.</p>
+      <div class="md-hr" aria-hidden="true">---</div>
+      <h2 id="destaques"><span class="md-hash">##</span> Referências comentadas (destaques do corpus incluído)</h2>
+      <ol class="md-olist">
+      <li><strong>Rocha (2013)</strong> (<code>R4cf8643badfcc93e</code>, Brasil — PUCRS): Ponto de partida excelente em português; esclarece os paradoxos via composicionalismo e os 12 sentidos de implicação de Corcoran, dialogando com Lewis e Stalnaker.</li>
+      <li><strong>de Swart &amp; Nederpelt (1991)</strong> (<code>Rdcc1e26de14f650a</code>): Panorama comparativo das análises lógicas de &quot;se..., então...&quot; (material, estrita, relevante, contrafactual e intuicionista).</li>
+      <li><strong>Bielik (2024)</strong> (<code>Rc0205c5dee8f7d2b</code>): Comparação metodológica atual entre Implicação Material, Stalnaker e Teoria Suposicional (Adams-Edgington).</li>
+      <li><strong>Barker (1997)</strong> (<code>Re811814bd43e6000</code>) e <strong>Rieger (2015)</strong> (<code>R5d2a85efef328fe2</code>): Principais formulações no corpus da defesa pragmática griceana da implicação material.</li>
+      <li><strong>Brandom (1981)</strong> (<code>Rfbed1859d74b3270</code>): Crítica semântica clássica mostrando o paradoxo já em condicionais puros de primeira ordem.</li>
+      <li><strong>Curley (1975)</strong> (<code>R163eff7750aba236</code>), <strong>Wiredu (1973)</strong> (<code>R563bd8c6e612db81</code>) e <strong>Çetres (2016)</strong> (<code>R990ac524da272626</code>): Evolução histórica e limites da implicação estrita de C. I. Lewis.</li>
+      <li><strong>Gherardi &amp; Orlandelli (2021)</strong> (<code>R6fe24f188ff4a561</code>): Solução contemporânea via implicações super-estritas e lógicas conexivas.</li>
+      <li><strong>Urquhart (1972)</strong> (<code>Rc826355593e18ddc</code>): Semântica clássica para lógicas relevantes livres de paradoxos (Church, E, R).</li>
+      <li><strong>Jacquette (1998)</strong> (<code>R273f4933c119814a</code>) e <strong>Salatiel (2025)</strong> (<code>R21ecfdcd997af318</code>, Brasil): Abordagens paraconsistentes contra a explosão (<em>ex falso quodlibet</em>).</li>
+      <li><strong>Oaksford &amp; Chater (2003)</strong> (<code>R1fd8722b49f6e250</code>) e <strong>Milne (2012)</strong> (<code>Raa2769172d46ea8b</code>): Evidências cognitivas, probabilidade condicional e tabela de verdade defeituosa.</li>
+      <li><strong>Gomes (2026)</strong> (<code>R152dc6a9ee38deab</code>, Brasil) e <strong>Silva (2016)</strong> (<code>R57647d1b3d889122</code>, Brasil): Contribuições brasileiras recentes ao debate sobre natureza modal vs. vero-funcional dos condicionais.</li>
+      <li><strong>Oller (2018)</strong> (<code>R33537084b3494274</code>) e <strong>Lenzen (2025)</strong> (<code>R1d5e5a66cabb790e</code>): Perspectiva histórico-filosófica (Paulo de Veneza, Russell, Lewis e Quine).</li>
+      </ol>
+      <div class="md-hr" aria-hidden="true">---</div>
+      <h2 id="limites"><span class="md-hash">##</span> Limites e próximos passos de leitura</h2>
+      <ul class="md-list">
+      <li><strong>Nível de leitura:</strong> Todos os 27 documentos incluídos foram sintetizados a partir de seus <strong>resumos recuperados (<code>abstract</code>)</strong> e metadados; não houve leitura integral dos PDFs nesta etapa.</li>
+      <li><strong>Limites de cobertura:</strong> (i) O portal direto da SciELO apresentou bloqueio de acesso e a rota indireta via OpenAlex retornou 0 registros para a string em português; (ii) duas consultas amplas em inglês no OpenAlex foram truncadas pelo teto de 30 registros por consulta; (iii) o Semantic Scholar retornou 0 resultados para a expressão em lote; (iv) o OpenAlex foi consultado sem <code>OPENALEX_API_KEY</code>.</li>
+      <li><strong>Próximos passos sugeridos:</strong> Para a prova de Lógica, cruzar <strong>Rocha (2013)</strong> (em português) e <strong>Bielik (2024)</strong> / <strong>de Swart &amp; Nederpelt (1991)</strong> com as páginas 234–240 e 255–256 do Copi indicadas pelo professor.</li>
+      </ul>
+
+      <div class="md-hr" aria-hidden="true">---</div>
+      <section id="bibliografia">
+        <h2><span class="md-hash">##</span> Referências completas (137 registros únicos)</h2>
+        <p>Todos os registros únicos recuperados na busca permanecem preservados abaixo com indicação do estado de seleção (<strong>28 incluídos</strong> na síntese analítica e <strong>109 excluídos</strong> na triagem). Use os filtros para focar apenas nos incluídos ou pesquisar por autor, ano ou tema.</p>
+
+        <div class="bib-controls">
+          <button type="button" class="btn active" id="btn-inc" onclick="filterBib('included')">Incluídos (28)</button>
+          <button type="button" class="btn" id="btn-all" onclick="filterBib('all')">Todos (137)</button>
+          <button type="button" class="btn" id="btn-exc" onclick="filterBib('excluded')">Excluídos (109)</button>
+          <input type="search" id="bib-search" class="bib-search" placeholder="Filtrar por autor, título, ano, DOI..." oninput="applyFilter()">
+        </div>
+        <div class="bib-count" id="bib-count">Exibindo 28 de 137 referências.</div>
+
+        <ul class="bib-list" id="bib-list">
+          <li class="bib-item" data-status="excluded"><span class="bib-num">001.</span> <span class="bib-text">Estilo APA. Conferir nomes, versões e campos ausentes antes da entrega final. <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">002.</span> <span class="bib-text">Bhattacharjee, A., &amp; Sorai, M.. (2001). Heat capacity calorimetry of a molecule-based magnetic material. <em>Journal of Alloys and Compounds</em>, <em>326</em>(1-2), 251-254. <a href="https://doi.org/10.1016/s0925-8388(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0925-8388(01</a>)01320-2 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">003.</span> <span class="bib-text">Da Costa, A., Kirkorian, G., Isaaz, K., &amp; Touboul, P.. (2000). Infections secondaires à l&#x27;implantation d&#x27;un pacemaker. <em>La Revue de Médecine Interne</em>, <em>21</em>(3), 256-265. <a href="https://doi.org/10.1016/s0248-8663(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0248-8663(00</a>)80045-4 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">004.</span> <span class="bib-text">Rathburn, A., Perez, M., &amp; Lange, C.. (2001). Benthic-pelagic coupling in the Southern California Bight: Relationships between sinking organic material, diatoms and benthic foraminifera. <em>Marine Micropaleontology</em>, <em>43</em>(3-4), 261-271. <a href="https://doi.org/10.1016/s0377-8398(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0377-8398(01</a>)00028-7 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">005.</span> <span class="bib-text">Easton, A., &amp; Greenland, L.. (1963). The determination of titanium in meteoritic material. <em>Analytica Chimica Acta</em>, <em>29</em>, 52-55. <a href="https://doi.org/10.1016/s0003-2670(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(00</a>)88570-0 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">006.</span> <span class="bib-text">Easton, A., &amp; Lovering, J.. (1964). Determination of small quantities of potassium and sodium in stony meteoritic material, rocks and minerals. <em>Analytica Chimica Acta</em>, <em>30</em>, 543-548. <a href="https://doi.org/10.1016/s0003-2670(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(00</a>)88764-4 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">007.</span> <span class="bib-text">Steinbergs, A., Iismaa, O., Fkeney, J., &amp; Barrow, N.. (1962). Determination of total sulphur in soil and plant material. <em>Analytica Chimica Acta</em>, <em>27</em>, 158-164. <a href="https://doi.org/10.1016/s0003-2670(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(00</a>)88469-x <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">008.</span> <span class="bib-text">Adam Rieger. (2015). Defending a simple theory of conditionals. <em>Enlighten: Publications (University of Glasgow)</em>, <em>52</em>(3). <a href="http://eprints.gla.ac.uk/122951/1/122951.pdf" target="_blank" rel="noopener noreferrer">http://eprints.gla.ac.uk/122951/1/122951.pdf</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">009.</span> <span class="bib-text">Alasdair Urquhart. (1972). Semantics for relevant logics. <em>Journal of Symbolic Logic</em>, <em>37</em>(1), 159-169. <a href="https://doi.org/10.2307/2272559" target="_blank" rel="noopener noreferrer">https://doi.org/10.2307/2272559</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">010.</span> <span class="bib-text">da Gama, A. D.. (1988). The fate of the donor artery in extraanatomic revascularization. <em>Journal of Vascular Surgery</em>, <em>8</em>(2), 106-111. <a href="https://doi.org/10.1067/mva.1988.avs0080106" target="_blank" rel="noopener noreferrer">https://doi.org/10.1067/mva.1988.avs0080106</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">011.</span> <span class="bib-text">Segerstedt, A.. (1995). Cover-Time Planning, a method for calculation of material requirements. <em>International Journal of Production Economics</em>, <em>41</em>(1-3), 355-368. <a href="https://doi.org/10.1016/0925-5273(95" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0925-5273(95</a>)00004-6 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">012.</span> <span class="bib-text">Arnold F. Emch. (1936). Implication and deducibility. <em>Journal of Symbolic Logic</em>, <em>1</em>(1), 26-35. <a href="https://doi.org/10.2307/2269324" target="_blank" rel="noopener noreferrer">https://doi.org/10.2307/2269324</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">013.</span> <span class="bib-text">Asadollah Fallahi. (2025). Avicennian logicians on the conversion of categorical propositions to conditional ones. <em>حکمت معاصر</em>, <em>15</em>(2), 107-145. <a href="https://doi.org/10.30465/cw.2024.50102.2077" target="_blank" rel="noopener noreferrer">https://doi.org/10.30465/cw.2024.50102.2077</a> | <a href="https://wisdom.ihcs.ac.ir/article_9840_62306523b3c77c077b2938f0d6ab91f5.pdf" target="_blank" rel="noopener noreferrer">https://wisdom.ihcs.ac.ir/article_9840_62306523b3c77c077b2938f0d6ab91f5.pdf</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">014.</span> <span class="bib-text">Wandt, B.. (2000). Long-Axis Contraction of the Ventricles: A Modern Approach, but Described Already by Leonardo da Vinci. <em>Journal of the American Society of Echocardiography</em>, <em>13</em>(7), 699-706. <a href="https://doi.org/10.1067/mje.2000.103961" target="_blank" rel="noopener noreferrer">https://doi.org/10.1067/mje.2000.103961</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">015.</span> <span class="bib-text">Carlos Alejandro Oller. (2018). La implicación lógica y el doble uso de los principios lógicos en Russell y Lewis. <em>Epistemología e Historia de la Ciencia</em>, <em>2</em>(2). <a href="https://revistas.unc.edu.ar/index.php/afjor/article/view/19727" target="_blank" rel="noopener noreferrer">https://revistas.unc.edu.ar/index.php/afjor/article/view/19727</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">016.</span> <span class="bib-text">Carsten Breul. (2022). If a man buys a horse, … you have no argument against material implication: on a flaw in the foundations of the restrictor approach to conditionals. <em>Linguistische Berichte (LB)</em>, <em>2022</em>(269), 45-56. <a href="https://doi.org/10.46771/9783967691757_2" target="_blank" rel="noopener noreferrer">https://doi.org/10.46771/9783967691757_2</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">017.</span> <span class="bib-text">Cesar de Souza Dias, Felipe S. Marranghello, Raphael M. Brum, &amp; Paulo F. Butzen. (2022). A Predictive Approach for Conditional Execution of Memristive Material Implication Stateful Logic Operations. <em>IEEE Journal on Emerging and Selected Topics in Circuits and Systems</em>, <em>12</em>(4), 878-887. <a href="https://doi.org/10.1109/jetcas.2022.3221053" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/jetcas.2022.3221053</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">018.</span> <span class="bib-text">Cesar de Souza Dias, &amp; Paulo F. Butzen. (2020). A SPICE model for design of threshold current controlled memristive devices based applications. <em>Analog Integrated Circuits and Signal Processing</em>, <em>106</em>(1), 177-194. <a href="https://doi.org/10.1007/s10470-020-01646-5" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10470-020-01646-5</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">019.</span> <span class="bib-text">Christopher R. Knittel, Κωνσταντίνος Μεταξόγλου, &amp; André Trindade. (2019). Environmental implications of market structure: Shale gas and electricity markets. <em>International Journal of Industrial Organization</em>, <em>63</em>, 511-550. <a href="https://doi.org/10.1016/j.ijindorg.2018.12.004" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ijindorg.2018.12.004</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">020.</span> <span class="bib-text">Claro R. Ceniza. (1988). Material implication and entailment.. <em>Notre Dame Journal of Formal Logic</em>, <em>29</em>(4), 510-519. <a href="https://doi.org/10.1305/ndjfl/1093638015" target="_blank" rel="noopener noreferrer">https://doi.org/10.1305/ndjfl/1093638015</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">021.</span> <span class="bib-text">Claro R. Ceniza. (1992). The Logic of Ordinary Language Conditionals. <a href="https://ejournals.ph/article.php?id=1800" target="_blank" rel="noopener noreferrer">https://ejournals.ph/article.php?id=1800</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">022.</span> <span class="bib-text">Cléia Ferreira Niz Rocha, Gilberto Januario, &amp; Ana Paula Perovano. (2026). Demandas cognitivas de tarefas em materiais curriculares de Matemática: implicações para o papel do professor. <em>Educação Matemática em Revista</em>, <em>31</em>(90), 1-24. <a href="https://doi.org/10.37001/emr.v31i90.4642" target="_blank" rel="noopener noreferrer">https://doi.org/10.37001/emr.v31i90.4642</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">023.</span> <span class="bib-text">Monnier, D.. (1959). Source material for radiochemistry - Nuclear science series - Report number 27 - Subcommittee on radiochemistry - Committee on nuclear science - publication number 654, National Academy of Science, National Research Council, Washington D.C., mars 1959. <em>Analytica Chimica Acta</em>, <em>21</em>, 492. <a href="https://doi.org/10.1016/0003-2670(59" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0003-2670(59</a>)80223-3 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">024.</span> <span class="bib-text">Dale Jacquette. (1998). Paraconsistent Logical Consequence. <em>Journal of Applied Non-Classical Logics</em>, <em>8</em>(4), 337-351. <a href="https://doi.org/10.1080/11663081.1998.10510950" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/11663081.1998.10510950</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">025.</span> <span class="bib-text">Spinosa, D. J., Angle, J. F., Hagspiel, K. D., Hartwell, G. D., Jenkins, A. D., &amp; Matsumoto, A. H.. (2000). Interventional uroradiologic procedures performed using gadodiamide as an alternative to iodinated contrast material. <em>Cardiovascular and Interventional Radiology</em>, <em>23</em>(1), 72-75. <a href="https://doi.org/10.1007/s002709910014" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s002709910014</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">026.</span> <span class="bib-text">Duško Prelević. (2012). The semantics of indicative conditionals: A counterexample to the horseshoe analysis. <em>Theoria Beograd</em>, <em>55</em>(2), 53-62. <a href="https://doi.org/10.2298/theo1202053p" target="_blank" rel="noopener noreferrer">https://doi.org/10.2298/theo1202053p</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">027.</span> <span class="bib-text">Dannenberg, E.. (1954). Rapidanalyse; zeit- und material-sparende halbautomatische verdünnungsmethoden. <em>Analytica Chimica Acta</em>, <em>10</em>, 237-242. <a href="https://doi.org/10.1016/s0003-2670(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(00</a>)89651-8 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">028.</span> <span class="bib-text">Wirth, E. F., Scott, G. I., Fulton, M. H., F. Van Dolah, P. P. Maier, N. Hadle, R., &amp; Key, P. B.. (1996). In Situ Monitoring of Dredged Material Spoil Sites Using the Oyster Crassostrea virginica. <em>Archives of Environmental Contamination and Toxicology</em>, <em>30</em>(3), 340-348. <a href="https://doi.org/10.1007/s002449900046" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s002449900046</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">029.</span> <span class="bib-text">Steinnes, E.. (1975). A two-group separation scheme for the determination of eleven trace elements in biological material by neutron activation analysis. <em>Analytica Chimica Acta</em>, <em>78</em>(2), 307-315. <a href="https://doi.org/10.1016/s0003-2670(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(00</a>)00151-3 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">030.</span> <span class="bib-text">Eduardo Mizraji. (2026). A note on the &quot;paradoxes&quot; of material implication. <a href="https://doi.org/10.13140/rg.2.2.19940.13441/1" target="_blank" rel="noopener noreferrer">https://doi.org/10.13140/rg.2.2.19940.13441/1</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">031.</span> <span class="bib-text">Edward H. Madden. (1961). Definition and Reduction. <em>Philosophy of Science</em>, <em>28</em>(4), 390-405. <a href="https://doi.org/10.1086/287825" target="_blank" rel="noopener noreferrer">https://doi.org/10.1086/287825</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">032.</span> <span class="bib-text">Edward S. Robinson. (1970). On An Alleged Paradox of Constency and Material Implication. <em>Crítica</em>, <em>4</em>(11-12). <a href="https://doi.org/10.22201/iifs.18704905e.1970.85" target="_blank" rel="noopener noreferrer">https://doi.org/10.22201/iifs.18704905e.1970.85</a> | <a href="https://critica.filosoficas.unam.mx/index.php/critica/article/view/85" target="_blank" rel="noopener noreferrer">https://critica.filosoficas.unam.mx/index.php/critica/article/view/85</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">033.</span> <span class="bib-text">Deitch, E. A., Adams, C., Lu, Q., &amp; Xu, D.. (2001). A time course study of the protective effect of mesenteric lymph duct ligation on hemorrhagic shock-induced pulmonary injury and the toxic effects of lymph from shocked rats on endothelial cell monolayer permeability. <em>Surgery</em>, <em>129</em>(1), 39-47. <a href="https://doi.org/10.1067/msy.2001.109119" target="_blank" rel="noopener noreferrer">https://doi.org/10.1067/msy.2001.109119</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">034.</span> <span class="bib-text">Edwin M. Curley. (1975). The development of Lewis&#x27; theory of strict implication.. <em>Notre Dame Journal of Formal Logic</em>, <em>16</em>(4), 517-527. <a href="https://doi.org/10.1305/ndjfl/1093891890" target="_blank" rel="noopener noreferrer">https://doi.org/10.1305/ndjfl/1093891890</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">035.</span> <span class="bib-text">Russel, E. R.. (1977). The determination of traces of organic material in aqueous solutions. <em>Analytica Chimica Acta</em>, <em>88</em>(1), 171-176. <a href="https://doi.org/10.1016/s0003-2670(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(01</a>)96062-3 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">036.</span> <span class="bib-text">Erwin Biser. (1964). MODAL AND MANY - VALUED LOGICS,. <em>Defense Technical Information Center (DTIC)</em>. <a href="http://oai.dtic.mil/oai/oai?&amp;verb=getRecord&amp;metadataPrefix=html&amp;identifier=AD0437998" target="_blank" rel="noopener noreferrer">http://oai.dtic.mil/oai/oai?&amp;verb=getRecord&amp;metadataPrefix=html&amp;identifier=AD0437998</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">037.</span> <span class="bib-text">Pinto, E. B. D. S., Porto Da Rocha, R., Filho, W. Q., Cardoso, R. A. F., Tonetti, R. L. V., &amp; Cury, R. C.. (1997). Morpho-Histological Analysis of Abdominal Skin as Related to Liposuction. <em>Aesthetic Plastic Surgery</em>, <em>21</em>(3), 153-158. <a href="https://doi.org/10.1007/s002669900102" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s002669900102</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">038.</span> <span class="bib-text">Pinto, E. B. D. S., Rocha, R. P. D., Filho, W. Q., Cardoso, R. A. F., &amp; Tonetti, R. L. V.. (1997). Submental Skin: Morphohistological Study of Interest to Liposuction. <em>Aesthetic Plastic Surgery</em>, <em>21</em>(6), 388-394. <a href="https://doi.org/10.1007/s002669900142" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s002669900142</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">039.</span> <span class="bib-text">da Costa, F. P.. (1998). A Finite-Dimensional Dynamical Model for Gelation in Coagulation Processes. <em>Journal of Nonlinear Science</em>, <em>8</em>(6), 619-653. <a href="https://doi.org/10.1007/s003329900061" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s003329900061</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">040.</span> <span class="bib-text">Fabien Schang. (2018). A 4-valued logic of strong conditional. <em>PhilPapers (PhilPapers Foundation)</em>, <em>3</em>(1). <a href="https://philarchive.org/rec/SCHAVL-4" target="_blank" rel="noopener noreferrer">https://philarchive.org/rec/SCHAVL-4</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">041.</span> <span class="bib-text">Fabrizio Sebastiani. (1998). On the role of logic in information retrieval. <em>Information Processing &amp; Management</em>, <em>34</em>(1), 1-18. <a href="https://doi.org/10.1016/s0306-4573(97" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0306-4573(97</a>)00055-1 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">042.</span> <span class="bib-text">Felipe S. Marranghello, Vinicius Callegaro, Mayler G. A. Martins, Andre Inacio Reis, &amp; Renato P. Ribas. (2015). Factored Forms for Memristive Material Implication Stateful Logic. <em>IEEE Journal on Emerging and Selected Topics in Circuits and Systems</em>, <em>5</em>(2), 267-278. <a href="https://doi.org/10.1109/jetcas.2015.2426511" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/jetcas.2015.2426511</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">043.</span> <span class="bib-text">Felipe S. Marranghello, Vinicius Callegaro, Andre Inacio Reis, &amp; Renato P. Ribas. (2019). Four-Level Forms for Memristive Material Implication Logic. <em>IEEE Transactions on Very Large Scale Integration (VLSI) Systems</em>, <em>27</em>(5), 1228-1232. <a href="https://doi.org/10.1109/tvlsi.2019.2890843" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/tvlsi.2019.2890843</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">044.</span> <span class="bib-text">František Gahér. (2022). Logika kondicionálov. <em>Filosofický časopis</em>, <em>70</em>(2), 381-401. <a href="https://doi.org/10.46854/fc.2022.2r.381" target="_blank" rel="noopener noreferrer">https://doi.org/10.46854/fc.2022.2r.381</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">045.</span> <span class="bib-text">Fred Wilson. (1995). Once more to dissolve the ravens. <em>International Studies in the Philosophy of Science</em>, <em>9</em>(2), 135-146. <a href="https://doi.org/10.1080/02698599508573513" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/02698599508573513</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">046.</span> <span class="bib-text">Gilberto Gomes. (2026). What is a Conditional?. <em>Logica Universalis</em>, <em>20</em>(3), 343-356. <a href="https://doi.org/10.1007/s11787-026-00427-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11787-026-00427-4</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">047.</span> <span class="bib-text">Guido Gherardi, &amp; Eugenio Orlandelli. (2021). Super-Strict Implications. <em>Bulletin of the Section of Logic</em>, <em>50</em>(1), 1-34. <a href="https://doi.org/10.18778/0138-0680.2021.02" target="_blank" rel="noopener noreferrer">https://doi.org/10.18778/0138-0680.2021.02</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">048.</span> <span class="bib-text">Guy Politzer. (2008). Could it be the Case that if I am Right My Opponents will be Pleased? A Rejoinder to Johnson-Laird, Byrne and Girotto. <em>Topoi</em>, <em>28</em>(1), 81-85. <a href="https://doi.org/10.1007/s11245-008-9048-x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11245-008-9048-x</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">049.</span> <span class="bib-text">van Leuven, H., &amp; Gouverneur, P.. (1964). Manometric precision determination of carbon and hydrogen in milligram amounts of organic material. <em>Analytica Chimica Acta</em>, <em>30</em>, 328-334. <a href="https://doi.org/10.1016/s0003-2670(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(00</a>)88729-2 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">050.</span> <span class="bib-text">H.C.M. de Swart, &amp; Rob Nederpelt. (1991). Implication: a survey of the different logical analyses of &quot;if ..., then ...&quot;. <em>Data Archiving and Networked Services (DANS)</em>, <em>91</em>(02), 1-26. <a href="https://research.tilburguniversity.edu/en/publications/2700d46e-872a-49cc-b649-95b86bf6acdc" target="_blank" rel="noopener noreferrer">https://research.tilburguniversity.edu/en/publications/2700d46e-872a-49cc-b649-95b86bf6acdc</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">051.</span> <span class="bib-text">Hannes Diener, &amp; Maarten McKubre‐Jordens. (2020). Classifying material implications over minimal logic. <em>Archive for Mathematical Logic</em>, <em>59</em>(7-8), 905-924. <a href="https://doi.org/10.1007/s00153-020-00722-x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s00153-020-00722-x</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">052.</span> <span class="bib-text">Hongzhe Wang, Junjie Wang, Shiqin Yan, Ruicheng Pan, Mingyuan Sun, Qi Yu, Tupei Chen, Lei Chen, &amp; Yang Liu. (2024). Elementary cellular automata realized by stateful three-memristor logic operations. <em>Scientific Reports</em>, <em>14</em>(1), 1-7. <a href="https://doi.org/10.1038/s41598-024-53125-w" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41598-024-53125-w</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">053.</span> <span class="bib-text">Huo Shu-quan. (2006). The Problems and Philosophical Thinking of the Formulization of Reasoning. <em>Journal of Guangdong Radio &amp; Television University</em>. <a href="https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=GDGB200604007" target="_blank" rel="noopener noreferrer">https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=GDGB200604007</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">054.</span> <span class="bib-text">İbrahim Halil Çetres. (2016). Strict Implication Systems (Sıkı İçerme Sistemleri). <em>Zenodo (CERN European Organization for Nuclear Research)</em>. <a href="https://doi.org/10.5281/zenodo.23881424" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.23881424</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">055.</span> <span class="bib-text">Ionel Narița. (2010). Paradoxes of Consequentialism. <em>Journal for the Study of Religious and Ideologies</em>, <em>8</em>(23), 36-47. <a href="http://jsri.ro/ojs/index.php/jsri/article/download/307/306" target="_blank" rel="noopener noreferrer">http://jsri.ro/ojs/index.php/jsri/article/download/307/306</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">056.</span> <span class="bib-text">J. E. Wiredu. (1973). On the real logical structure of Lewis&#x27; independent proof.. <em>Notre Dame Journal of Formal Logic</em>, <em>14</em>(4), 543-546. <a href="https://doi.org/10.1305/ndjfl/1093891107" target="_blank" rel="noopener noreferrer">https://doi.org/10.1305/ndjfl/1093891107</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">057.</span> <span class="bib-text">Lange, J. H., &amp; Thomulka, K. W.. (2000). Area and Personal Airborne Exposure During Abatement of Asbestos-Containing Roofing Material. <em>Bulletin of Environmental Contamination and Toxicology</em>, <em>64</em>(5), 673-678. <a href="https://doi.org/10.1007/s001280000056" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s001280000056</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">058.</span> <span class="bib-text">J. Huitink. (2019). Partial Semantics for Iterated if-Clauses. <em>Proceedings of Sinn und Bedeutung</em>, <em>13</em>(1). <a href="https://doi.org/10.18148/sub/2009.v13i1.526" target="_blank" rel="noopener noreferrer">https://doi.org/10.18148/sub/2009.v13i1.526</a> | <a href="https://ojs.ub.uni-konstanz.de/sub/index.php/sub/article/view/526" target="_blank" rel="noopener noreferrer">https://ojs.ub.uni-konstanz.de/sub/index.php/sub/article/view/526</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">059.</span> <span class="bib-text">Rameau, J., Reith, J., &amp; Deys, W.. (1948). Some investigations about the microdetermination of lead in plant material. <em>Analytica Chimica Acta</em>, <em>2</em>, 823-830. <a href="https://doi.org/10.1016/s0003-2670(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(01</a>)93867-x <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">060.</span> <span class="bib-text">Jaemin Son, Juhee Jeon, Kyoungah Cho, &amp; Sangsig Kim. (2025). Stateful Full Adder Using Silicon Diodes. <em>Advanced Intelligent Systems</em>, <em>7</em>(6), n/a-n/a. <a href="https://doi.org/10.1002/aisy.202400735" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/aisy.202400735</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">061.</span> <span class="bib-text">Jeremiah Joven Joaquin. (2022). Claro R. Ceniza on Conditionals, Probability, and Modality. <em>Philosophia International Journal of Philosophy</em>, <em>23</em>(2). <a href="https://doi.org/10.46992/pijp.23.2.a.1" target="_blank" rel="noopener noreferrer">https://doi.org/10.46992/pijp.23.2.a.1</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">062.</span> <span class="bib-text">Jiang Jing-ping. (2004). New Explanation about the Meaning of Implication. <em>Jiangnan daxue xuebao. Ziran kexue ban</em>. <a href="https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=JLXY200402003" target="_blank" rel="noopener noreferrer">https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=JLXY200402003</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">063.</span> <span class="bib-text">José Renato Salatiel. (2025). Lógica trivalorada e paraconsistência em Peirce. <em>Cognitio Revista de Filosofia</em>, <em>26</em>(1), e57507-e57507. <a href="https://doi.org/10.23925/2316-5278.2025v26i1:e57507" target="_blank" rel="noopener noreferrer">https://doi.org/10.23925/2316-5278.2025v26i1:e57507</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">064.</span> <span class="bib-text">Joseph S. Fulda. (2010). The Full Theory of Conditional Elements: Enumerating, Exemplifying, and Evaluating Each of the Eight Conditional Elements. <em>Acta Analytica</em>, <em>25</em>(4), 459-477. <a href="https://doi.org/10.1007/s12136-010-0097-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s12136-010-0097-6</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">065.</span> <span class="bib-text">Juan Carlos Sánchez Hernández. (2025). Logical Omniscience as a Conditionality Issue. A Multi-Modal Approach. <em>Crítica</em>, <em>57</em>(169). <a href="https://doi.org/10.22201/iifs.18704905e.2025.1669" target="_blank" rel="noopener noreferrer">https://doi.org/10.22201/iifs.18704905e.2025.1669</a> | <a href="https://critica.filosoficas.unam.mx/index.php/critica/article/view/1669" target="_blank" rel="noopener noreferrer">https://critica.filosoficas.unam.mx/index.php/critica/article/view/1669</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">066.</span> <span class="bib-text">Juan J. Rosales Sánchez. (2022). [&#x27; In the face of perplexity or how to explain the material implication?&#x27;, &#x27;Ante la perplejidad o ¿Cómo explicar la implicación material?&#x27;]. <em>Lógoi</em>(16). <a href="https://revistasenlinea.saber.ucab.edu.ve/index.php/logoi/article/view/688" target="_blank" rel="noopener noreferrer">https://revistasenlinea.saber.ucab.edu.ve/index.php/logoi/article/view/688</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">067.</span> <span class="bib-text">Jun Zhou. (2012). Reflections on Implication and &quot;Paradox&quot;. <em>Mianyang Shifan Xueyuan xuebao</em>. <a href="https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=MYSF201201026" target="_blank" rel="noopener noreferrer">https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=MYSF201201026</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">068.</span> <span class="bib-text">Justin Khoo. (2012). A note on Gibbard’s proof. <em>Philosophical Studies</em>, <em>166</em>(S1), 153-164. <a href="https://doi.org/10.1007/s11098-012-0062-x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11098-012-0062-x</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">069.</span> <span class="bib-text">Dixon, K.. (1969). J.B. Dawson and F.W. Heaton, Spectrochemical Analysis of Clinical Material. <em>Analytica Chimica Acta</em>, <em>44</em>(2), 477. <a href="https://doi.org/10.1016/s0003-2670(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(01</a>)95842-8 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">070.</span> <span class="bib-text">M. Ellickson, R. J. Meeker, M. A. G, K.. (2001). Oral Bioavailability of Lead and Arsenic from a NISTStandard Reference Soil Material. <em>Archives of Environmental Contamination and Toxicology</em>, <em>40</em>(1), 128-135. <a href="https://doi.org/10.1007/s002440010155" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s002440010155</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">071.</span> <span class="bib-text">Kai von Fintel. (1998). Quantifiers and ‘If’-Clauses. <em>The Philosophical Quarterly</em>, <em>48</em>(191), 209-214. <a href="https://doi.org/10.1111/1467-9213.00095" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/1467-9213.00095</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">072.</span> <span class="bib-text">KÖZ İsmail. (2003). Modal Mantık&#x27;ta &#x27;Strict Implication-Material Implication&#x27; (Sıkı Gerektirme-Maddi Gerektirme) Teorisi. <em>Ankara Üniversitesi İlahiyat Fakültesi Dergisi</em>, <em>44</em>(1), 1-1. <a href="https://doi.org/10.1501/ilhfak_0000000136" target="_blank" rel="noopener noreferrer">https://doi.org/10.1501/ilhfak_0000000136</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">073.</span> <span class="bib-text">Liza Verhoeven. (2007). The Relevance of a Relevantly Assertable Disjunction for Material Implication. <em>Journal of Philosophical Logic</em>, <em>36</em>(3), 339-366. <a href="https://doi.org/10.1007/s10992-006-9039-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10992-006-9039-6</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">074.</span> <span class="bib-text">Lourdes Maria González Garcia, Fernando Arce, Gabriela Paredes Largo, &amp; Ivonne García. (2016). Tratamiento estético con laminados cerámicos para cierre de diastemas. Relato de caso clínico.. <em>Actas Odontológicas</em>, <em>13</em>(2), 44-44. <a href="https://doi.org/10.22235/ao.v13i2.1264" target="_blank" rel="noopener noreferrer">https://doi.org/10.22235/ao.v13i2.1264</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">075.</span> <span class="bib-text">Luiz Berber Costa. (2025). INTER-RELAÇÕES ENTRE COMPOSTOS VEGETAIS E MATERIAIS FUNCIONAIS: IMPLICAÇÕES NA BIOATIVIDADE E BIOMATERIAIS NOS DIVERSOS CAMPOS. <em>Aracê.</em>, <em>7</em>(11), e9678-e9678. <a href="https://doi.org/10.56238/arev7n11-039" target="_blank" rel="noopener noreferrer">https://doi.org/10.56238/arev7n11-039</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">076.</span> <span class="bib-text">Luiz Carlos Pereira, Edward Hermann Hæusler, Vaston Gonçalves da Costa, &amp; Wagner de Campos Sanz. (2010). A New Normalization Strategy for the Implicational Fragment of Classical Propositional Logic. <em>Studia Logica</em>, <em>96</em>(1), 95-108. <a href="https://doi.org/10.1007/s11225-010-9275-1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11225-010-9275-1</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">077.</span> <span class="bib-text">Lukáš Bielik. (2024). Evaluating Semantic Theories of Conditionals: Methodological Challenges. <em>Filozofia</em>, <em>79</em>(2). <a href="https://doi.org/10.31577/filozofia.2024.79.2.4" target="_blank" rel="noopener noreferrer">https://doi.org/10.31577/filozofia.2024.79.2.4</a> | <a href="https://journals.savba.sk/index.php/filozofia/article/view/2157" target="_blank" rel="noopener noreferrer">https://journals.savba.sk/index.php/filozofia/article/view/2157</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">078.</span> <span class="bib-text">Masako Ferreira, L., &amp; da Silva Duarte, I.. (1997). Disseminated Lymphocytoma Cutis: Case Report. <em>Aesthetic Plastic Surgery</em>, <em>21</em>(5), 346-348. <a href="https://doi.org/10.1007/s002669900135" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s002669900135</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">079.</span> <span class="bib-text">Shelton, M. E., Chapman, P. J., Foss, S. S., &amp; Fisher, W. S.. (1999). Degradation of Weathered Oil by Mixed Marine Bacteria and the Toxicity of Accumulated Water-Soluble Material to Two Marine Crustacea. <em>Archives of Environmental Contamination and Toxicology</em>, <em>36</em>(1), 13-20. <a href="https://doi.org/10.1007/s002449900437" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s002449900437</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">080.</span> <span class="bib-text">M Hajihosseini. (2011). Lozomieh in Ibn Sina’s Logic and its Relation to Various Kinds of Conditionals in Modern Logic with Analysis and Critique of Some Views. <em>Metaphysics</em>, <em>3</em>(9), 47-64. <a href="http://uijs.ui.ac.ir/mph/browse.php?a_code=A-10-1-31&amp;slc_lang=en&amp;sid=1" target="_blank" rel="noopener noreferrer">http://uijs.ui.ac.ir/mph/browse.php?a_code=A-10-1-31&amp;slc_lang=en&amp;sid=1</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">081.</span> <span class="bib-text">M. R. Pinheiro. (2017). Explosion Law or Ex Falso Quodlibet: May We Swap, Master?. <a href="http://www.sapub.org/global/showpaperpdf.aspx?doi=10.5923/j.ap.20170101.03" target="_blank" rel="noopener noreferrer">http://www.sapub.org/global/showpaperpdf.aspx?doi=10.5923/j.ap.20170101.03</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">082.</span> <span class="bib-text">Mark A. Winstanley. (2021). A psychological theory of reasoning as logical evidence: a Piagetian perspective. <em>Synthese</em>, <em>199</em>(3-4), 10077-10108. <a href="https://doi.org/10.1007/s11229-021-03237-x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11229-021-03237-x</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">083.</span> <span class="bib-text">Da Costa, M. L., Redmond, H. P., &amp; Bouchier-Hayes, D. J.. (1998). The effect of laparotomy and laparoscopy on the establishment of spontaneous tumor metastases. <em>Surgery</em>, <em>124</em>(3), 0516-0525. <a href="https://doi.org/10.1067/msy.1998.89410" target="_blank" rel="noopener noreferrer">https://doi.org/10.1067/msy.1998.89410</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">084.</span> <span class="bib-text">Fujita, M., Komeda, M., Hasegawa, K., Kihara, Y., Nohara, R., &amp; Sasayama, S.. (2001). Pericardial fluid as a new material for clinical heart research. <em>International Journal of Cardiology</em>, <em>77</em>(2-3), 113-118. <a href="https://doi.org/10.1016/s0167-5273(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0167-5273(00</a>)00462-9 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">085.</span> <span class="bib-text">Matheus Martins Silva. (2016). The truth-functional hypothesis does not imply the liar’s paradox. <em>Filosofia Unisinos</em>, <em>17</em>(3). <a href="https://doi.org/10.4013/fsu.2016.173.12" target="_blank" rel="noopener noreferrer">https://doi.org/10.4013/fsu.2016.173.12</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">086.</span> <span class="bib-text">Mike Oaksford, &amp; Nick Chater. (2003). Conditional Probability and the Cognitive Science of Conditional Reasoning. <em>Mind &amp; Language</em>, <em>18</em>(4), 359-379. <a href="https://doi.org/10.1111/1468-0017.00232" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/1468-0017.00232</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">087.</span> <span class="bib-text">Osborne, N., Melena, J., Chidlow, G., &amp; Wood, J.. (2002). A hypothesis to explain ganglion cell death caused by vascular insults at the optic nerve head: possible implication for the treatment of glaucoma.. <em>American Journal of Ophthalmology</em>, <em>133</em>(2), 301. <a href="https://doi.org/10.1016/s0002-9394(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0002-9394(01</a>)01387-3 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">088.</span> <span class="bib-text">No author provided. (2026). Conditional probability and the cognitive science of conditional reasoning. <em>University of Warwick</em>. <a href="https://doi.org/10.82444/warw.33507985" target="_blank" rel="noopener noreferrer">https://doi.org/10.82444/warw.33507985</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">089.</span> <span class="bib-text">Orlando M. Lourenço. (1995). Teoria de Piaget : Não tão formal como muitos críticos defendem. <em>Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)</em>. <a href="http://hdl.handle.net/10400.12/3207" target="_blank" rel="noopener noreferrer">http://hdl.handle.net/10400.12/3207</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">090.</span> <span class="bib-text">P. Fryer, Charles Geoffrey Wheat, Trevor Williams, Christopher Kelley, K. Johnson, Jeffrey G. Ryan, Walter Kurz, John W. Shervais, E. Albers, B. Bekins, B.P.R. Debret, Jianghong Deng, Y. Dong, P. Eickenbusch, E.A. Frery, Yuji Ichiyama, R.M. Johnston, R.T. Kevorkian, V. Magalhães, …, Shirley A. Pomponi. (2020). Mariana serpentinite mud volcanism exhumes subducted seamount materials: implications for the origin of life. <em>Philosophical Transactions of the Royal Society A Mathematical Physical and Engineering Sciences</em>, <em>378</em>(2165), 20180425-20180425. <a href="https://doi.org/10.1098/rsta.2018.0425" target="_blank" rel="noopener noreferrer">https://doi.org/10.1098/rsta.2018.0425</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">091.</span> <span class="bib-text">Hoogland, P.. (1948). Methods for the determination of some trace-elements in biological material. <em>Analytica Chimica Acta</em>, <em>2</em>, 831-838. <a href="https://doi.org/10.1016/s0003-2670(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(01</a>)93868-1 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">092.</span> <span class="bib-text">Winger, P. V., Lasier, P. J., White, D. H., &amp; Seginak, J. T.. (2000). Effects of Contaminants in Dredge Material from the Lower Savannah River. <em>Archives of Environmental Contamination and Toxicology</em>, <em>38</em>(1), 128-136. <a href="https://doi.org/10.1007/s002449910016" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s002449910016</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">093.</span> <span class="bib-text">Peter Milne. (2012). Indicative conditionals, conditional probabilities, and the “defective truth-table”: A request for more experiments. <em>Thinking &amp; Reasoning</em>, <em>18</em>(2), 196-224. <a href="https://doi.org/10.1080/13546783.2012.670754" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/13546783.2012.670754</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">094.</span> <span class="bib-text">Philip Nicholas Johnson-Laird, Ruth M. J. Byrne, &amp; Vittorio Girotto. (2008). The Mental Model Theory of Conditionals: A Reply to Guy Politzer. <em>Topoi</em>, <em>28</em>(1), 75-80. <a href="https://doi.org/10.1007/s11245-008-9049-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11245-008-9049-9</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">095.</span> <span class="bib-text">Lampitt, R., Bett, B., Kiriakoulakis, K., Popova, E., Ragueneau, O., Vangriesheim, A., &amp; Wolff, G.. (2001). Material supply to the abyssal seafloor in the Northeast Atlantic. <em>Progress in Oceanography</em>, <em>50</em>(1-4), 27-63. <a href="https://doi.org/10.1016/s0079-6611(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0079-6611(01</a>)00047-7 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">096.</span> <span class="bib-text">Rafael dos Reis Ferreira. (2021). IMPLICAÇÃO SIGNIFICANTE E A ESTRUTURAÇÃO LÓGICO-MATEMÁTICA DO SUJEITO SOBRE O REAL. <em>Schème - Revista Eletrônica de Psicologia e Epistemologia Genéticas</em>, <em>13</em>(2), 154-198. <a href="https://doi.org/10.36311/1984-1655.2021.v13n2.p154-198" target="_blank" rel="noopener noreferrer">https://doi.org/10.36311/1984-1655.2021.v13n2.p154-198</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">097.</span> <span class="bib-text">Keays, R. R., Ganapathy, R., Laul, J., Krähenbühl, U., &amp; Morgan, J. W.. (1974). The simultaneous determination of 20 trace elements in terrestrial, lunar and meteoritic material by radiochemical neutron activation analysis. <em>Analytica Chimica Acta</em>, <em>72</em>(1), 1-29. <a href="https://doi.org/10.1016/s0003-2670(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(01</a>)82944-5 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">098.</span> <span class="bib-text">Renato Mendes Rocha. (2013). IMPLICAÇÃO LÓGICA E MATERIAL: ESCLARECENDO PEQUENAS CONFUSÕES COMUNS. <em>Intuitio</em>, <em>6</em>(2), 239-252. <a href="http://revistaseletronicas.pucrs.br/ojs/index.php/intuitio/article/view/15950" target="_blank" rel="noopener noreferrer">http://revistaseletronicas.pucrs.br/ojs/index.php/intuitio/article/view/15950</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">099.</span> <span class="bib-text">Renato Mendes Rocha. (2013). On material and logical implication: clarifying some common little mistakes. <a href="https://philpapers.org/archive/ROCOMA.pdf" target="_blank" rel="noopener noreferrer">https://philpapers.org/archive/ROCOMA.pdf</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">100.</span> <span class="bib-text">Mitrani, R., Rubenstein, J. E., Kois, J. C., &amp; Phillips, K. M.. (2001). Alternative uses of a visible light-polymerized material. <em>The Journal of Prosthetic Dentistry</em>, <em>85</em>(5), 501-504. <a href="https://doi.org/10.1067/mpr.2001.115505" target="_blank" rel="noopener noreferrer">https://doi.org/10.1067/mpr.2001.115505</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">101.</span> <span class="bib-text">Richard Routley. (2011). LEWIS&#x27;S CALCULUS OF ORDINARY INFERENCE (AS AMENDED 1920 AND 1977). <a href="http://www.filozof.uni.lodz.pl/bulletin/pdf/07_1_2.pdf" target="_blank" rel="noopener noreferrer">http://www.filozof.uni.lodz.pl/bulletin/pdf/07_1_2.pdf</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">102.</span> <span class="bib-text">Robert B. Brandom. (1981). Semantic paradox of material implication.. <em>Notre Dame Journal of Formal Logic</em>, <em>22</em>(2), 129-132. <a href="https://doi.org/10.1305/ndjfl/1093883397" target="_blank" rel="noopener noreferrer">https://doi.org/10.1305/ndjfl/1093883397</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">103.</span> <span class="bib-text">Roberto Casati. (2013). Knowledge of knots: shapes in action.. <em>CEUR Workshop Proceedings</em>, 3-19. <a href="http://ceur-ws.org/Vol-1007/invited1.pdf" target="_blank" rel="noopener noreferrer">http://ceur-ws.org/Vol-1007/invited1.pdf</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">104.</span> <span class="bib-text">Rod Beazer. (1984). Injectives in some small varieties of ockham algebras. <em>Glasgow Mathematical Journal</em>, <em>25</em>(2), 183-191. <a href="https://doi.org/10.1017/s0017089500005607" target="_blank" rel="noopener noreferrer">https://doi.org/10.1017/s0017089500005607</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">105.</span> <span class="bib-text">Roya Rahimi Disfani, Mojtaba Valinataj, &amp; Nima TaheriNejad. (2026). An Analysis of Memristive Stateful Logics Under Various Operational Conditions. <em>IEEE Access</em>, <em>14</em>, 65641-65653. <a href="https://doi.org/10.1109/access.2026.3688985" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/access.2026.3688985</a> | <a href="https://ieeexplore.ieee.org/document/11499389/" target="_blank" rel="noopener noreferrer">https://ieeexplore.ieee.org/document/11499389/</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">106.</span> <span class="bib-text">Samane Asgari, Mohammad Reza Reshadinezhad, &amp; Seyed Erfan Fatemieh. (2026). Energy-Efficient and Fast IMPLY-Based Approximate 4:2 Compressor Applying NAND Gates for Image Processing. <em>Journal of Engineering</em>, <em>2026</em>. <a href="https://doi.org/10.1155/je/9692096" target="_blank" rel="noopener noreferrer">https://doi.org/10.1155/je/9692096</a> | <a href="http://dx.doi.org/10.1155/je/9692096" target="_blank" rel="noopener noreferrer">http://dx.doi.org/10.1155/je/9692096</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">107.</span> <span class="bib-text">Selim Reza. (2022). Material Implication, Paradox of Material Implication and its Criticism. <em>International Journal of Humanities and Social Science</em>, <em>9</em>(5), 25-29. <a href="https://doi.org/10.14445/23942703/ijhss-v9i5p104" target="_blank" rel="noopener noreferrer">https://doi.org/10.14445/23942703/ijhss-v9i5p104</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">108.</span> <span class="bib-text">Seyed Erfan Fatemieh, &amp; Mohammad Reza Reshadinezhad. (2026). Energy-Efficient Approximate Full Adders Applying Memristive Serial IMPLY Logic for Image Processing. <em>Journal of Electrical and Computer Engineering</em>, <em>2026</em>. <a href="https://doi.org/10.1155/jece/7627964" target="_blank" rel="noopener noreferrer">https://doi.org/10.1155/jece/7627964</a> | <a href="http://dx.doi.org/10.1155/jece/7627964" target="_blank" rel="noopener noreferrer">http://dx.doi.org/10.1155/jece/7627964</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">109.</span> <span class="bib-text">Seyed Erfan Fatemieh, Bahareh Bagheralmoosavi, &amp; Mohammad Reza Reshadinezhad. (2025). Energy-efficient and fast memristor-based serial multipliers applicable in image processing. <em>Results in Engineering</em>, <em>25</em>, 104013. <a href="https://doi.org/10.1016/j.rineng.2025.104013" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.rineng.2025.104013</a> | <a href="http://www.sciencedirect.com/science/article/pii/S259012302500101X" target="_blank" rel="noopener noreferrer">http://www.sciencedirect.com/science/article/pii/S259012302500101X</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">110.</span> <span class="bib-text">Sheng Zuo-guo. (2008). Contrast between Lin&#x27;s Entailment Logic and Relevance Logic. <em>Journal of Bijie University</em>. <a href="https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=BJSZ200801009" target="_blank" rel="noopener noreferrer">https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=BJSZ200801009</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">111.</span> <span class="bib-text">Shuquan Huo. (2007). An Feasible Method to Eliminate the Paradoxes of Material Implication. <em>Ziran bianzhengfa yanjiu</em>. <a href="https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=ZRBZ200707010" target="_blank" rel="noopener noreferrer">https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=ZRBZ200707010</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">112.</span> <span class="bib-text">Sírio López Velasco. (2005). Fundamentos da ética (e da educação ambiental): o operador de implicação material e o operador de condiconal. <em>LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)</em>, <em>12</em>(17-18), 115-123. <a href="https://periodicos.ufrn.br/principios/article/view/529" target="_blank" rel="noopener noreferrer">https://periodicos.ufrn.br/principios/article/view/529</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">113.</span> <span class="bib-text">Sirio Lopez Velasco. (2010). Fundamentos da ética (e da educação ambiental): o operador de implicação material e o operador de condiconal. <em>Princípios</em>, <em>12</em>(17-18), 115-123. <a href="https://periodicos.ufrn.br/principios/article/view/529" target="_blank" rel="noopener noreferrer">https://periodicos.ufrn.br/principios/article/view/529</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">114.</span> <span class="bib-text">Sirio Lopez Velasco. (2005). Fundamentos da ética (e da educação ambiental): o operador de implicação material e o operador de condiconal. <em>Princípios</em>, <em>12</em>(17-18), 115-123. <a href="http://www.principios.cchla.ufrn.br/17-18P-115-123.pdf" target="_blank" rel="noopener noreferrer">http://www.principios.cchla.ufrn.br/17-18P-115-123.pdf</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">115.</span> <span class="bib-text">L[eacute]vy, S., Sauvanet, A., Diebold, M., Marcus, C., Da Costa, N., &amp; Thi[eacute]fin, G.. (2001). Spontaneous regression of an inflammatory pseudotumor of the liver presenting as an obstructing malignant biliary tumor. <em>Gastrointestinal Endoscopy</em>, <em>53</em>(3), 0371-0374. <a href="https://doi.org/10.1067/mge.2001.112743" target="_blank" rel="noopener noreferrer">https://doi.org/10.1067/mge.2001.112743</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">116.</span> <span class="bib-text">Ellis, S. G., da Silva, E. R., Spaulding, C. M., Nobuyoshi, M., Weiner, B., &amp; Talley, J.. (2000). Review of immediate angioplasty after fibrinolytic therapy for acute myocardial infarction: Insights from the RESCUE I, RESCUE II, and other contemporary clinical experiences. <em>American Heart Journal</em>, <em>139</em>(6), 1046-1053. <a href="https://doi.org/10.1067/mhj.2000.106624" target="_blank" rel="noopener noreferrer">https://doi.org/10.1067/mhj.2000.106624</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">117.</span> <span class="bib-text">Stephen J. Barker. (1997). Material Implication and General Indicative Conditionals. <em>The Philosophical Quarterly</em>, <em>47</em>(187), 195-211. <a href="https://doi.org/10.1111/1467-9213.00055" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/1467-9213.00055</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">118.</span> <span class="bib-text">van Puymbroeck, S., &amp; van Der Borght, O.. (1971). Enhancement of strontium absorption in the nitrous oxide-acetylene flame by potassium and sodium and the determination of strontium in biological material. <em>Analytica Chimica Acta</em>, <em>57</em>(2), 441-446. <a href="https://doi.org/10.1016/s0003-2670(01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0003-2670(01</a>)95136-0 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">119.</span> <span class="bib-text">Tarik P. Cysne, Marcio Costa, Luis M. Canonico, Marco Buongiorno Nardelli, R. B. Muniz, &amp; Tatiana G. Rappoport. (2021). Disentangling Orbital and Valley Hall Effects in Bilayers of Transition Metal Dichalcogenides. <em>Physical Review Letters</em>, <em>126</em>(5), 056601-056601. <a href="https://doi.org/10.1103/physrevlett.126.056601" target="_blank" rel="noopener noreferrer">https://doi.org/10.1103/physrevlett.126.056601</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">120.</span> <span class="bib-text">Tatiana Moposita, Esteban Garzon, Raffaele De Rose, Felice Crupi, Andrei Vladimirescu, Lionel Trojman, &amp; Marco Lanuzza. (2023). SIMPLY+: A Reliable STT-MRAM-Based Smart Material Implication Architecture for In-Memory Computing. <em>IEEE Access</em>, <em>11</em>, 144084-144094. <a href="https://doi.org/10.1109/access.2023.3344197" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/access.2023.3344197</a> | <a href="https://ieeexplore.ieee.org/document/10364829/" target="_blank" rel="noopener noreferrer">https://ieeexplore.ieee.org/document/10364829/</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">121.</span> <span class="bib-text">Tatiana Moposita, Esteban Garzón, Adam Teman, &amp; Marco Lanuzza. (2024). Cryo-SIMPLY: A Reliable STT-MRAM-Based Smart Material Implication Architecture for In-Memory Computing. <em>Nanomaterials</em>, <em>15</em>(1), 9. <a href="https://doi.org/10.3390/nano15010009" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/nano15010009</a> | <a href="https://www.mdpi.com/2079-4991/15/1/9" target="_blank" rel="noopener noreferrer">https://www.mdpi.com/2079-4991/15/1/9</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">122.</span> <span class="bib-text">Tommaso Zanotti, Francesco Maria Puglisi, &amp; Paolo Pavan. (2020). Smart Logic-in-Memory Architecture for Low-Power Non-Von Neumann Computing. <em>IEEE Journal of the Electron Devices Society</em>, <em>8</em>, 757-764. <a href="https://doi.org/10.1109/jeds.2020.2987402" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/jeds.2020.2987402</a> | <a href="https://ieeexplore.ieee.org/document/9066953/" target="_blank" rel="noopener noreferrer">https://ieeexplore.ieee.org/document/9066953/</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">123.</span> <span class="bib-text">Tommaso Zanotti, Paolo Pavan, &amp; Francesco Maria Puglisi. (2021). Multi-Input Logic-in-Memory for Ultra-Low Power Non-Von Neumann Computing. <em>Micromachines</em>, <em>12</em>(10), 1243. <a href="https://doi.org/10.3390/mi12101243" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/mi12101243</a> | <a href="https://www.mdpi.com/2072-666X/12/10/1243" target="_blank" rel="noopener noreferrer">https://www.mdpi.com/2072-666X/12/10/1243</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">124.</span> <span class="bib-text">V. Alexis Peluce. (2022). Classical reasoning in the justification paradigm. <em>Journal of Logic and Computation</em>, <em>32</em>(8), 1796-1814. <a href="https://doi.org/10.1093/logcom/exac076" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/logcom/exac076</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">125.</span> <span class="bib-text">Safronov, V., Arkhipov, N., Bakhtin, V., Kurkin, S., Scaffidi-Argentina, F., Toporkov, D., Vasenin, S., Würz, H., &amp; Zhitlukhin, A.. (2001). Material erosion and erosion products under plasma heat loads typical for ITER hard disruptions. <em>Journal of Nuclear Materials</em>, <em>290-293</em>, 1052-1058. <a href="https://doi.org/10.1016/s0022-3115(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0022-3115(00</a>)00662-0 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">126.</span> <span class="bib-text">van der Linden, W.. (1993). Sampling of Heterogeneous and Dynamic Material Systems. Theories of heterogeneity, sampling and homogenizing. <em>Analytica Chimica Acta</em>, <em>281</em>(1), 225-226. <a href="https://doi.org/10.1016/0003-2670(93" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0003-2670(93</a>)85365-q <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">127.</span> <span class="bib-text">William C. Wilcox. (1970). On infinite matrices and the paradoxes of material implication.. <em>Notre Dame Journal of Formal Logic</em>, <em>11</em>(2). <a href="https://doi.org/10.1305/ndjfl/1093893944" target="_blank" rel="noopener noreferrer">https://doi.org/10.1305/ndjfl/1093893944</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">128.</span> <span class="bib-text">Willian Vieira de Abreu, Aquilino Senra Martinez, Artur Souza e Silva, Leonardo Kenji Takashi, Álefe Calebe Ribeiro Lima, Julia de Barros Bordin Pontes, Luis Lionel Salas Ramón, Alessandro da Cruz Gonçalves, Adilson Costa da Silva, Fernando Carvalho da Silva, &amp; Marco Antonio C. Lima. (2026). Small modular reactors for data centers: deployment and nuclear fuel requirements. <em>Frontiers in Nuclear Engineering</em>, <em>5</em>, 1971830. <a href="https://doi.org/10.3389/fnuen.2026.1971830" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fnuen.2026.1971830</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="included"><span class="bib-num">129.</span> <span class="bib-text">Wolfgang Lenzen. (2025). Paul of Venice’s Disjunction Theses. <em>History of philosophy &amp; logical analysis</em>, 1-42. <a href="https://doi.org/10.30965/26664275-bja10124" target="_blank" rel="noopener noreferrer">https://doi.org/10.30965/26664275-bja10124</a> <span class="tag tag-inc">incluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">130.</span> <span class="bib-text">Iwata, Y., &amp; Suzuki, N.. (1992). Preparation of pseudo-biological reference material containing all rare earth elements and its application to the assessment of the accuracy of rare earth determination by neutron activation analysis after separation by coprecipitation. <em>Analytica Chimica Acta</em>, <em>259</em>(1), 159-163. <a href="https://doi.org/10.1016/0003-2670(92" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0003-2670(92</a>)85089-o <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">131.</span> <span class="bib-text">Xu, Y., Ning, G., Zhang, C., Yu, Q., &amp; Xu, Y.. (2000). Application of the miniature specimen technique to material irradiation tests and surveillance for reactor components. <em>International Journal of Pressure Vessels and Piping</em>, <em>77</em>(12), 715-721. <a href="https://doi.org/10.1016/s0308-0161(00" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/s0308-0161(00</a>)00066-1 <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">132.</span> <span class="bib-text">Zbigniew Wolak. (2014). Problemy logiczne i terminologiczne w argumentacji filozoficznej. <a href="http://argumentwp.vipserv.org/wp-content/uploads/2015/pdfv4n2/argument_v4_n2_Wolak.pdf" target="_blank" rel="noopener noreferrer">http://argumentwp.vipserv.org/wp-content/uploads/2015/pdfv4n2/argument_v4_n2_Wolak.pdf</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">133.</span> <span class="bib-text">Zbigniew Wolak. (2014). Problemy terminologiczne w argumentach za istnieniem Boga. <em>Argument Biannual Philosophical Journal</em>, <em>4</em>(2), 341-358. <a href="https://argument.uken.krakow.pl/article/view/6459" target="_blank" rel="noopener noreferrer">https://argument.uken.krakow.pl/article/view/6459</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">134.</span> <span class="bib-text">Zbigniew Wolak. (2014). Problemy terminologiczne w argumentach za istnieniem Boga. <em>Argument</em>, <em>4</em>(2), 341-358. <a href="http://argumentwp.vipserv.org/wp-content/uploads/2015/pdfv4n2/argument_v4_n2_Wolak.pdf" target="_blank" rel="noopener noreferrer">http://argumentwp.vipserv.org/wp-content/uploads/2015/pdfv4n2/argument_v4_n2_Wolak.pdf</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">135.</span> <span class="bib-text">Zhen-Xian Zhou. (2010). Implication Theory and Consistency Principle. <em>Journal of South China Normal University</em>. <a href="https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=HNSB201006018" target="_blank" rel="noopener noreferrer">https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=HNSB201006018</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">136.</span> <span class="bib-text">Zhipeng Liao, Abusaleh Jabir, Guangyu Xue, Zohreh Hajiabadi, Vihirthan Ravitharan, Sridhar Chandrasekaran, &amp; Firman M. Simanjuntak. (2026). Memristor-Based Logic Circuits: Concept and Prospect. <em>Encyclopedia</em>, <em>6</em>(9), 190. <a href="https://doi.org/10.3390/encyclopedia6090190" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/encyclopedia6090190</a> | <a href="https://www.mdpi.com/2673-8392/6/9/190" target="_blank" rel="noopener noreferrer">https://www.mdpi.com/2673-8392/6/9/190</a> <span class="tag tag-exc">excluído</span></span></li><li class="bib-item" data-status="excluded"><span class="bib-num">137.</span> <span class="bib-text">Владимир Олегович Лобовиков. (2016). Структурно-функциональная аналогия между логикой и чистым естествознанием a priori на примере третьяего закона Ньютона. <a href="https://journals.urfu.ru/index.php/Izvestia3/article/view/2156" target="_blank" rel="noopener noreferrer">https://journals.urfu.ru/index.php/Izvestia3/article/view/2156</a> <span class="tag tag-exc">excluído</span></span></li>
+        </ul>
+      </section>
+    </article>
+
+    <footer>
+      <span>LÓGICA // HUMAN.md Editorial Standard</span>
+      <span>Auditado · OpenAlex + DOAJ + Crossref · 30/11/2026</span>
+    </footer>
+  </main>
+
+  <div id="home-floating-btn" style="position: fixed; bottom: 24px; right: 24px; z-index: 99999;">
+    <a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; background-color: #e0522b; color: #ffffff; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s ease;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Home</span>
+    </a>
+  </div>
+
+  <script>
+    let currentMode = 'included';
+    function filterBib(mode) {
+      currentMode = mode;
+      document.getElementById('btn-inc').classList.toggle('active', mode === 'included');
+      document.getElementById('btn-all').classList.toggle('active', mode === 'all');
+      document.getElementById('btn-exc').classList.toggle('active', mode === 'excluded');
+      applyFilter();
+    }
+    function applyFilter() {
+      const q = document.getElementById('bib-search').value.trim().toLowerCase();
+      const items = document.querySelectorAll('#bib-list .bib-item');
+      let shown = 0;
+      items.forEach(el => {
+        const st = el.getAttribute('data-status');
+        const txt = el.textContent.toLowerCase();
+        const matchMode = (currentMode === 'all') || (st === currentMode);
+        const matchQuery = !q || txt.includes(q);
+        const vis = matchMode && matchQuery;
+        el.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      });
+      document.getElementById('bib-count').textContent = `Exibindo ${shown} de ${items.length} referências.`;
+    }
+    applyFilter();
+  </script>
+</body>
+</html>
